@@ -1,0 +1,48 @@
+# Dependencies & Build Artifacts
+node_modules/
+.pnpm-store/
+dist/
+build/
+.vite/
+coverage/
+*.tsbuildinfo
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+*.p8
+*.p12
+*.mobileprovision
+key.properties
+local.properties
+
+# Android / Gradle
+apps/android/.gradle/
+apps/android/app/build/
+apps/android/build/
+apps/android/*.iml
+*.apk
+*.aab
+!docs/releases/.gitkeep
+
+# iOS / Xcode
+apps/ios/.build/
+apps/ios/DerivedData/
+*.xcarchive
+*.ipa
+xcuserdata/
+
+# Python / Benchmarks
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+models/downloads/
+tests/fixtures/generated/
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,21 @@
+{
+  "name": "instacurate-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "InstaCurate AI — Take the memories. Let AI curate the story.",
+  "license": "MIT",
+  "packageManager": "pnpm@11.5.0",
+  "scripts": {
+    "dev": "pnpm --filter @instacurate/web dev",
+    "build": "pnpm -r --filter ./packages/* build && pnpm --filter @instacurate/web build",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "pnpm -r typecheck",
+    "benchmark": "node --experimental-strip-types scripts/benchmark/run-ts-benchmark.ts"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.2",
+    "vitest": "^3.1.1"
+  }
+}
