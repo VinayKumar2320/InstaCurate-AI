@@ -1,0 +1,72 @@
+name: InstaCurate AI CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  web-and-shared:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.5.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm -r --filter "./packages/*" build
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm --filter @instacurate/web build
+      - name: Verify PWA shell & Cloudflare Pages 25 MiB asset limit
+        run: |
+          node -e '
+            const fs = require("fs");
+            const path = require("path");
+            const dist = "apps/web/dist";
+            let shellBytes = 0;
+            function walk(d) {
+              for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+                const p = path.join(d, e.name);
+                if (e.isDirectory()) walk(p);
+                else {
+                  const sz = fs.statSync(p).size;
+                  if (sz > 25 * 1024 * 1024) throw new Error(`${p} exceeds Cloudflare Pages 25 MiB limit: ${sz}`);
+                  if (!p.endsWith(".wasm") && !p.endsWith(".onnx")) shellBytes += sz;
+                }
+              }
+            }
+            walk(dist);
+            console.log("Uncompressed PWA shell bytes:", shellBytes);
+            if (shellBytes > 5 * 1024 * 1024) throw new Error("PWA shell exceeds 5 MB target");
+          '
+      - name: Verify model SHA-256 checksums
+        run: |
+          node -e '
+            const fs = require("fs");
+            const crypto = require("crypto");
+            const reg = JSON.parse(fs.readFileSync("models/registry/registry.json", "utf8"));
+            for (const m of reg) {
+              const p = "apps/web/public" + m.downloadUrl;
+              const hash = crypto.createHash("sha256").update(fs.readFileSync(p)).digest("hex");
+              if (hash !== m.sha256) throw new Error(`Checksum mismatch for ${m.modelId}`);
+              console.log("Verified", m.modelId, hash);
+            }
+          '
+
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Run Android unit tests and build unsigned release APK check
+        working-directory: apps/android
+        run: ./gradlew test assembleRelease

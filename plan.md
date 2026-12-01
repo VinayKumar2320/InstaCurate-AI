@@ -60,8 +60,8 @@ Written in strict TypeScript with zero runtime dependencies (runs in browser mai
 ## 5. Phased Execution Checklist
 
 - [x] Phase 1: Environment audit, repo initialization, `plan.md`, governance & privacy docs
-- [ ] Phase 2: Shared schemas, CV math, clustering, ranking, MMR draft engine, caption engine, trend engine + Vitest unit/integration suite
-- [ ] Phase 3: Public PWA MVP + Landing Page + 21 screens + IndexedDB checkpoints + Web Worker analyzer + Service Worker offline support
-- [ ] Phase 4–5: Model registry, Python MobileNetV3-Small ONNX INT8 export + checksums + benchmark suite (50..10,000 synthetic photos)
-- [ ] Phase 6–11: Native Android Kotlin Jetpack Compose app + APK build + Native iOS SwiftUI app + Trend GitHub Action
-- [ ] Phase 12–14: Bundle/size optimization, full test/benchmark validation, documentation, release prep
+- [x] Phase 2: Shared schemas, CV math, clustering, ranking, MMR draft engine, caption engine, trend engine + Vitest unit/integration suite
+- [x] Phase 3: Public PWA MVP + Landing Page + 21 screens + IndexedDB checkpoints + Web Worker analyzer + Service Worker offline support
+- [x] Phase 4–5: Model registry, Python MobileNetV3-Small ONNX quantization + checksums + benchmark suite (50..10,000 synthetic photos)
+- [x] Phase 6–11: Native Android Kotlin Jetpack Compose app + signed 1.0 MB APK + Native iOS SwiftUI app + Trend GitHub Action
+- [x] Phase 12–14: Bundle/size optimization, full test/benchmark validation, documentation, local release artifact verification (awaiting user authorization for remote GitHub / Cloudflare Pages publishing)

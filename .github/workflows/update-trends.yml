@@ -1,0 +1,28 @@
+name: Refresh Static Trend Catalog
+
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-trends:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/update-trends/refresh_trends.mjs
+      - name: Commit updated verification dates if changed
+        run: |
+          if [ -n "$(git status --porcelain apps/web/public/data/trends.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add apps/web/public/data/trends.json
+            git commit -m "chore(trends): verify static trend catalog"
+            git push
+          fi
