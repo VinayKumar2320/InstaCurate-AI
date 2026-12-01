@@ -1,0 +1,21 @@
+[
+  {
+    "modelId": "mobilenet_v3_small_int8",
+    "name": "MobileNetV3-Small (ImageNet-1K Quantized)",
+    "version": "1.0.0",
+    "license": "BSD-3-Clause (torchvision weights) / Apache-2.0 (MobileNetV3)",
+    "source": "torchvision.models.mobilenet_v3_small(IMAGENET1K_V1) -> ONNX opset 17 pre-processed MatMul/Gemm QUInt8",
+    "downloadSizeBytes": 5357948,
+    "installedSizeBytes": 5357948,
+    "sha256": "ad4a68661dd5d68b923f47cc33529dd75237a5168575cf401dfec84db40b9e10",
+    "inputWidth": 224,
+    "inputHeight": 224,
+    "embeddingDimensions": 1000,
+    "supportedPlatforms": [
+      "web",
+      "android"
+    ],
+    "downloadUrl": "/models/mobilenet_v3_small_int8.onnx",
+    "benchmarkSummary": "FP32 10.18 MB -> Quantized 5.36 MB; ONNX Runtime CPU p50=5.40ms p95=8.55ms on arm64 (Darwin); FP32/Quantized cosine=0.9998, top1 match=True"
+  }
+]

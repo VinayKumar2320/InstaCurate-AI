@@ -337,7 +337,9 @@ export const App: React.FC = () => {
         type: 'analyze_batch',
         assets: incoming,
         alreadyAnalyzedIds: Array.from(analyses.keys()),
-        enableNeuralModel: settings.neuralVisionEnabled,
+        enableNeuralModel: settings.neuralVisionEnabled && settings.allowOptionalNetwork,
+        modelUrl: '/models/mobilenet_v3_small_int8.onnx',
+        expectedSha256: 'ad4a68661dd5d68b923f47cc33529dd75237a5168575cf401dfec84db40b9e10',
       });
     },
     [assets, analyses, drafts, events, settings, runDraftGeneration]

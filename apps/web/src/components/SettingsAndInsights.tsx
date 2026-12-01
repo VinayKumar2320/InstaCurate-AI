@@ -211,6 +211,14 @@ export const SettingsAndInsights: React.FC<SettingsAndInsightsProps> = ({
           />
           <span>Allow optional static trend catalog updates (Photos never leave device either way)</span>
         </label>
+        <label className="row" style={{ gap: 8 }}>
+          <input
+            type="checkbox"
+            checked={settings.neuralVisionEnabled}
+            onChange={(e) => onUpdateSettings({ ...settings, neuralVisionEnabled: e.target.checked })}
+          />
+          <span>Enable optional MobileNetV3-Small ONNX neural classifier (5.36 MB, SHA-256 verified, cached locally)</span>
+        </label>
         <div className="row">
           <span className="micro">Appearance:</span>
           {(['system', 'light', 'dark'] as const).map((t) => (

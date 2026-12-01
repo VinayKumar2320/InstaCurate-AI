@@ -2,6 +2,7 @@
   "name": "instacurate-ai",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "description": "InstaCurate AI — Take the memories. Let AI curate the story.",
   "license": "MIT",
   "packageManager": "pnpm@11.5.0",

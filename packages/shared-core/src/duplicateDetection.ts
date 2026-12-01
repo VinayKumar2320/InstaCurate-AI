@@ -144,6 +144,7 @@ export function detectDuplicateClusters(
     }
 
     for (const candId of candidates) {
+      if (find(candId) === find(a.id)) continue;
       const candRes = analyses.get(candId);
       if (!candRes) continue;
       const dist = hammingDistanceHex64(res.dHashHex, candRes.dHashHex);
