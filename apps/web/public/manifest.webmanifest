@@ -1,0 +1,29 @@
+{
+  "name": "InstaCurate AI",
+  "short_name": "InstaCurate",
+  "description": "Take the memories. Let AI curate the story. Privacy-first local photo curation for Instagram.",
+  "theme_color": "#FAF8F5",
+  "background_color": "#FAF8F5",
+  "display": "standalone",
+  "orientation": "portrait",
+  "start_url": "/?mode=app",
+  "scope": "/",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
