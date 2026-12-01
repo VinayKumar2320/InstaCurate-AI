@@ -20,9 +20,12 @@ function detectClientPlatform(): DetectedPlatform {
   return 'desktop';
 }
 
-const APK_RELEASE_URL =
-  'https://github.com/VinayKumar2320/InstaCurate-AI/releases/download/v1.0.0/InstaCurate-AI-v1.0.0-arm64.apk';
-const APK_SHA256 = '77f1e89904210c3736c86c4f85b5c226892ee434cced583891719c43e7d3abf3';
+const APK_ARM64_URL =
+  'https://github.com/VinayKumar2320/InstaCurate-AI/releases/download/v1.0.0-beta.1/InstaCurate-AI-v1.0.0-beta.1-arm64-v8a.apk';
+const APK_ARM32_URL =
+  'https://github.com/VinayKumar2320/InstaCurate-AI/releases/download/v1.0.0-beta.1/InstaCurate-AI-v1.0.0-beta.1-armeabi-v7a.apk';
+const APK_ARM64_SHA256 = '77f1e89904210c3736c86c4f85b5c226892ee434cced583891719c43e7d3abf3';
+const APK_ARM32_SHA256 = 'bdcb05e725a4af49114aa646108dcb756498df363e9bf8c58a4b29178268ce6f';
 
 export const LandingPage: React.FC<LandingPageProps> = ({
   onLaunchApp,
@@ -86,11 +89,11 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           )}
           <a
             className={`btn ${clientPlatform === 'android' ? 'btn-soft' : ''}`}
-            href={APK_RELEASE_URL}
+            href={APK_ARM64_URL}
             target="_blank"
             rel="noreferrer"
           >
-            Download Android APK (20 MB)
+            Download Android APK (Recommended · arm64 · 20 MB)
           </a>
           <a
             className="btn"
@@ -204,11 +207,21 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             )}
           </div>
           <p className="muted" style={{ marginTop: 0 }}>
-            Download the signed release APK (<strong>20 MB</strong>, Android 8.0+ / arm64-v8a) from GitHub
-            Releases or tap <strong>Install App</strong> in Chrome for zero-sideload setup.
+            Download the signed beta release APK for Android 8.0+ (or tap <strong>Install App</strong> in
+            Chrome for zero-sideload PWA setup):
           </p>
+          <div className="row" style={{ marginBottom: 8 }}>
+            <a className="btn btn-sm btn-primary" href={APK_ARM64_URL} target="_blank" rel="noreferrer">
+              arm64-v8a (Recommended · 20 MB)
+            </a>
+            <a className="btn btn-sm" href={APK_ARM32_URL} target="_blank" rel="noreferrer">
+              armeabi-v7a (Older 32-bit · 15 MB)
+            </a>
+          </div>
           <div className="micro" style={{ wordBreak: 'break-all', marginBottom: 8 }}>
-            APK SHA-256: <code>{APK_SHA256}</code>
+            arm64 SHA-256: <code>{APK_ARM64_SHA256}</code>
+            <br />
+            armeabi-v7a SHA-256: <code>{APK_ARM32_SHA256}</code>
           </div>
           <p className="micro" style={{ marginBottom: 0 }}>
             Android verification note: Under Google&apos;s 2026–2027 Android Developer Verification rollout
@@ -269,10 +282,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
       <section className="grid-2">
         <div className="card">
-          <h3 style={{ marginBottom: 8 }}>Release Notes (v1.0.0)</h3>
+          <h3 style={{ marginBottom: 8 }}>Release Notes (v1.0.0-beta.1)</h3>
           <ul className="muted" style={{ paddingLeft: 18, margin: 0 }}>
             <li>Offline-first PWA shell (~139 KB gzipped; optional MobileNetV3 ONNX 5.36 MB).</li>
-            <li>Native Android signed release APKs (20 MB arm64 / 15 MB armeabi-v7a) with WorkManager &amp; ONNX Runtime.</li>
+            <li>Native Android signed beta APKs (20 MB arm64-v8a / 15 MB armeabi-v7a) with WorkManager &amp; ONNX Runtime.</li>
             <li>Native iOS SwiftUI project with PhotoKit, Apple Vision, Core Image &amp; BGTaskScheduler.</li>
             <li>Zero subscriptions, zero ads, zero mandatory accounts, zero automated Instagram posting.</li>
           </ul>

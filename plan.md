@@ -64,4 +64,5 @@ Written in strict TypeScript with zero runtime dependencies (runs in browser mai
 - [x] Phase 3: Public PWA MVP + Landing Page + 21 screens + IndexedDB checkpoints + Web Worker analyzer + Service Worker offline support
 - [x] Phase 4–5: Model registry, Python MobileNetV3-Small ONNX quantization + checksums + benchmark suite (50..10,000 synthetic photos)
 - [x] Phase 6–11: Native Android Kotlin Jetpack Compose app + signed 1.0 MB APK + Native iOS SwiftUI app + Trend GitHub Action
-- [x] Phase 12–14: Bundle/size optimization, full test/benchmark validation, documentation, local release artifact verification (awaiting user authorization for remote GitHub / Cloudflare Pages publishing)
+- [x] Phase 12–14: Bundle/size optimization, real-photo benchmarks, permanent Android signing, GitHub repository (`VinayKumar2320/InstaCurate-AI`), Cloudflare Pages PWA deployment (`https://instacurate-ai.pages.dev`), and live E2E browser verification
+- [ ] Physical-device validation: Run manual on-device tests on physical iPhone (Xcode Personal Team) and physical Android phone (signed `v1.0.0-beta.1` APK) before promoting from `v1.0.0-beta.1` to `v1.0.0`
