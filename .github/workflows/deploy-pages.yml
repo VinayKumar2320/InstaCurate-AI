@@ -1,13 +1,15 @@
 name: Deploy Static PWA & Landing Page
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
-  workflow_dispatch:
+    paths:
+      - 'apps/web/**'
+      - 'packages/**'
 
 jobs:
-  deploy-cloudflare-pages:
-    if: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+  build-and-deploy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -21,7 +23,19 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm -r --filter "./packages/*" build
       - run: pnpm --filter @instacurate/web build
+      - name: Check Cloudflare credentials
+        id: cf_check
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -n "$CF_TOKEN" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "CLOUDFLARE_API_TOKEN secret not configured; skipping automated Pages upload."
+          fi
       - name: Publish to Cloudflare Pages (Free Tier)
+        if: steps.cf_check.outputs.enabled == 'true'
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
