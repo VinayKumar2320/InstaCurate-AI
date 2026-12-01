@@ -519,7 +519,20 @@ export const App: React.FC = () => {
           <>
             <section className="hero-card">
               <div className="row-between" style={{ marginBottom: 8 }}>
-                <span className="pill pill-accent">Zero-Effort Curation</span>
+                <div className="row">
+                  <span className="pill pill-accent">Zero-Effort Curation</span>
+                  <button
+                    className={`pill ${settings.neuralVisionEnabled ? 'pill-success' : ''}`}
+                    style={{ cursor: 'pointer' }}
+                    onClick={async () => {
+                      const next = { ...settings, neuralVisionEnabled: !settings.neuralVisionEnabled };
+                      setSettings(next);
+                      await localDb.saveSettings(next);
+                    }}
+                  >
+                    {settings.neuralVisionEnabled ? 'Neural Vision: ON (MobileNetV3 5.36 MB)' : 'CV Baseline (Enable MobileNetV3)'}
+                  </button>
+                </div>
                 {!settings.onboardingCompleted && (
                   <button className="btn btn-sm btn-soft" onClick={() => setShowOnboarding(true)}>
                     Customize Aesthetic

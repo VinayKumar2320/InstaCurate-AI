@@ -6,7 +6,9 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
-val keystorePropsFile = rootProject.file("key.properties")
+val localKeystorePropsFile = rootProject.file("key.properties")
+val homeKeystorePropsFile = File(System.getProperty("user.home"), ".instacurate-signing/key.properties")
+val keystorePropsFile = if (localKeystorePropsFile.exists()) localKeystorePropsFile else homeKeystorePropsFile
 val keystoreProps = Properties()
 if (keystorePropsFile.exists()) {
     keystorePropsFile.inputStream().use { keystoreProps.load(it) }
@@ -25,12 +27,22 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    splits {
+        abi {
+            isEnable = true
+            reset()
+            include("arm64-v8a", "armeabi-v7a")
+            isUniversalApk = false
+        }
+    }
+
     signingConfigs {
         create("release") {
             val storeFilePath = System.getenv("ANDROID_KEYSTORE_PATH")
                 ?: keystoreProps.getProperty("storeFile")
             if (!storeFilePath.isNullOrBlank()) {
-                storeFile = rootProject.file(storeFilePath)
+                val resolved = File(storeFilePath)
+                storeFile = if (resolved.isAbsolute) resolved else File(keystorePropsFile.parentFile, storeFilePath)
                 storePassword = System.getenv("ANDROID_KEYSTORE_PASSWORD")
                     ?: keystoreProps.getProperty("storePassword")
                 keyAlias = System.getenv("ANDROID_KEY_ALIAS")
@@ -84,6 +96,7 @@ dependencies {
     implementation("androidx.work:work-runtime-ktx:2.10.0")
     implementation("androidx.exifinterface:exifinterface:1.3.7")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
+    implementation("com.microsoft.onnxruntime:onnxruntime-android:1.21.0")
 
     testImplementation("junit:junit:4.13.2")
 }

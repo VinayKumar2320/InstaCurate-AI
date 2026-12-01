@@ -1,10 +1,81 @@
 package com.instacurate.app.engine
 
+import ai.onnxruntime.OnnxTensor
+import ai.onnxruntime.OrtEnvironment
+import ai.onnxruntime.OrtSession
 import android.graphics.Bitmap
 import com.instacurate.app.model.*
+import java.io.File
+import java.nio.FloatBuffer
 import kotlin.math.*
 
 object CurationEngine {
+
+    private var ortEnv: OrtEnvironment? = null
+    private var ortSession: OrtSession? = null
+
+    fun ensureOnnxSession(modelFile: File?): Boolean {
+        if (modelFile == null || !modelFile.exists()) return false
+        return try {
+            if (ortEnv == null) ortEnv = OrtEnvironment.getEnvironment()
+            if (ortSession == null) {
+                ortSession = ortEnv!!.createSession(modelFile.absolutePath, OrtSession.SessionOptions())
+            }
+            true
+        } catch (_: Exception) {
+            false
+        }
+    }
+
+    private fun mapImageNetClass(classIdx: Int): PhotoCategory? = when {
+        classIdx in 923..969 -> PhotoCategory.FOOD
+        classIdx in 970..980 -> PhotoCategory.LANDSCAPE
+        classIdx in 981..998 || classIdx in 0..397 -> PhotoCategory.NATURE
+        classIdx in listOf(409, 410, 425, 449, 460, 483, 497, 498, 536, 538, 663, 668, 698, 706, 718, 762, 833, 858, 900) ->
+            PhotoCategory.ARCHITECTURE
+        classIdx in listOf(470, 504, 530, 549, 605, 620, 732, 759, 809, 846, 892, 904) -> PhotoCategory.DETAIL
+        else -> null
+    }
+
+    private fun runMobileNetInference(bitmap: Bitmap): PhotoCategory? {
+        val env = ortEnv ?: return null
+        val session = ortSession ?: return null
+        return try {
+            val resized = Bitmap.createScaledBitmap(bitmap, 224, 224, true)
+            val pixels = IntArray(224 * 224)
+            resized.getPixels(pixels, 0, 224, 0, 0, 224, 224)
+            if (resized !== bitmap) resized.recycle()
+
+            val plane = 224 * 224
+            val floatBuf = FloatBuffer.allocate(3 * plane)
+            val mean = floatArrayOf(0.485f, 0.456f, 0.406f)
+            val std = floatArrayOf(0.229f, 0.224f, 0.225f)
+            for (i in 0 until plane) {
+                val p = pixels[i]
+                floatBuf.put(i, (((p shr 16) and 0xFF) / 255f - mean[0]) / std[0])
+                floatBuf.put(plane + i, (((p shr 8) and 0xFF) / 255f - mean[1]) / std[1])
+                floatBuf.put(2 * plane + i, ((p and 0xFF) / 255f - mean[2]) / std[2])
+            }
+            floatBuf.rewind()
+            val inputName = session.inputNames.first()
+            OnnxTensor.createTensor(env, floatBuf, longArrayOf(1, 3, 224, 224)).use { tensor ->
+                session.run(mapOf(inputName to tensor)).use { results ->
+                    val logits = (results[0].value as Array<FloatArray>)[0]
+                    var maxIdx = 0
+                    var maxVal = Float.NEGATIVE_INFINITY
+                    for (idx in logits.indices) {
+                        if (logits[idx] > maxVal) {
+                            maxVal = logits[idx]
+                            maxIdx = idx
+                        }
+                    }
+                    mapImageNetClass(maxIdx)
+                }
+            }
+        } catch (_: Exception) {
+            null
+        }
+    }
 
     private val screenshotRegex = Regex("^(screenshot|screen[_ -]?shot|captura)", RegexOption.IGNORE_CASE)
     private val documentRegex = Regex("^(scan|doc|receipt|invoice|ticket)", RegexOption.IGNORE_CASE)
@@ -113,7 +184,7 @@ object CurationEngine {
         val skinFrac = skinCount / n
         val skyFrac = skyCount / n
         val greenFrac = greenCount / n
-        val (category, faces) = when {
+        val (baselineCat, faces) = when {
             skinFrac > 0.22 && ratio > 1.05 -> PhotoCategory.GROUP_PHOTO to 3
             skinFrac > 0.11 -> PhotoCategory.SOLO_PORTRAIT to 1
             skyFrac > 0.16 && greenFrac > 0.12 -> PhotoCategory.LANDSCAPE to 0
@@ -122,6 +193,9 @@ object CurationEngine {
             meanLuma < 65.0 -> PhotoCategory.NIGHT to 0
             else -> PhotoCategory.CANDID_MOMENT to 0
         }
+
+        val neuralCat = if (ortSession != null && faces == 0) runMobileNetInference(bitmap) else null
+        val category = neuralCat ?: baselineCat
 
         val aestheticScore = (0.30 * exposure + 0.26 * contrast + 0.24 * sharpness + 0.20 * colorfulness).coerceIn(0.0, 1.0)
         return PhotoAnalysis(
@@ -137,6 +211,7 @@ object CurationEngine {
             cropFit = cropFit,
             aestheticScore = aestheticScore,
             faceCount = faces,
+            modelSource = if (ortSession != null) "mobilenet_v3_int8" else "cv_baseline",
         )
     }
 
@@ -274,7 +349,32 @@ object CurationEngine {
         }.reversed()
     }
 
-    fun scoreCandidate(an: PhotoAnalysis, aesthetic: AestheticType): Double {
+    fun applyPreferenceFeedback(
+        current: UserPreferenceWeights,
+        category: PhotoCategory? = null,
+        aesthetic: AestheticType? = null,
+        positive: Boolean = true,
+        enabled: Boolean = true,
+    ): UserPreferenceWeights {
+        if (!enabled) return current
+        val delta = if (positive) 0.04 else -0.05
+        val nextCats = current.categoryAffinities.toMutableMap()
+        if (category != null) {
+            nextCats[category] = ((nextCats[category] ?: 0.0) + delta).coerceIn(-0.35, 0.35)
+        }
+        val nextAes = current.aestheticAffinities.toMutableMap()
+        if (aesthetic != null) {
+            nextAes[aesthetic] = ((nextAes[aesthetic] ?: 0.0) + delta * 1.4).coerceIn(-0.35, 0.35)
+        }
+        return UserPreferenceWeights(nextCats, nextAes, current.totalFeedbackCount + 1)
+    }
+
+    fun scoreCandidate(
+        an: PhotoAnalysis,
+        aesthetic: AestheticType,
+        weights: UserPreferenceWeights = UserPreferenceWeights(),
+        personalizationEnabled: Boolean = true,
+    ): Double {
         val hasFaces = an.faceCount > 0
         // Category-aware weight redistribution when no faces are present
         val wAesth = if (hasFaces) 0.25 else 0.3125
@@ -290,11 +390,16 @@ object CurationEngine {
             else -> an.aestheticScore
         }
 
+        val prefBias = if (personalizationEnabled) {
+            (weights.categoryAffinities[an.category] ?: 0.0) + (weights.aestheticAffinities[aesthetic] ?: 0.0)
+        } else 0.0
+
         return (wAesth * aestheticBonus +
             wSharp * an.sharpness +
             wExp * an.exposure +
             wCrop * an.cropFit +
-            wFace * 0.8).coerceIn(0.0, 1.0)
+            wFace * 0.8 +
+            prefBias * 0.25).coerceIn(0.0, 1.0)
     }
 
     fun generateThreeDrafts(
@@ -303,6 +408,7 @@ object CurationEngine {
         clusters: List<DuplicateCluster>,
         config: UserStyleConfig,
         excludedExportedIds: Set<String> = emptySet(),
+        weights: UserPreferenceWeights = UserPreferenceWeights(),
     ): List<CarouselDraft> {
         val nonBestDups = clusters.flatMap { it.memberIds.drop(1) }.toSet()
         val burstBests = clusters.map { it.representativeId }.toSet()
@@ -334,7 +440,7 @@ object CurationEngine {
 
                 for (cand in remaining) {
                     val an = analyses[cand.id] ?: continue
-                    val raw = scoreCandidate(an, aes)
+                    val raw = scoreCandidate(an, aes, weights, config.personalizationEnabled)
                     val maxSim = selected.maxOfOrNull { (s, _) ->
                         val sAn = analyses[s.id] ?: return@maxOfOrNull 0.0
                         1.0 - hammingDistance(an.dHash, sAn.dHash) / 64.0
@@ -391,11 +497,21 @@ object CurationEngine {
                 "Merry Christmas Mr. Lawrence — Ryuichi Sakamoto (Editorial)",
             )
 
+            val defaultPreset = when (aes) {
+                AestheticType.CINEMATIC_TRAVEL -> EditingPreset.CINEMATIC
+                AestheticType.VINTAGE_FILM -> EditingPreset.VINTAGE_FILM
+                AestheticType.EDITORIAL -> EditingPreset.EDITORIAL
+                AestheticType.MINIMAL -> EditingPreset.MINIMAL
+                AestheticType.MOODY -> EditingPreset.MOODY
+                else -> EditingPreset.NATURAL
+            }
+
             drafts.add(
                 CarouselDraft(
                     draftId = "draft_${System.currentTimeMillis()}_$dIdx",
                     title = aes.label,
                     aesthetic = aes,
+                    preset = defaultPreset,
                     slides = slides,
                     captions = captions,
                     musicSuggestions = music,

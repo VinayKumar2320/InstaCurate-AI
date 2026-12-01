@@ -101,10 +101,7 @@ object MediaRepository {
         return try {
             context.contentResolver.openInputStream(uri)?.use { stream ->
                 val exif = ExifInterface(stream)
-                val latLon = FloatArray(2)
-                if (exif.getLatLong(latLon)) {
-                    GeoPoint(latLon[0].toDouble(), latLon[1].toDouble())
-                } else null
+                exif.latLong?.let { GeoPoint(it[0], it[1]) }
             }
         } catch (_: Exception) {
             null
@@ -125,6 +122,46 @@ object MediaRepository {
         }
     }
 
+    fun applyPresetToBitmap(src: Bitmap, preset: com.instacurate.app.model.EditingPreset): Bitmap {
+        if (preset == com.instacurate.app.model.EditingPreset.NATURAL) return src
+        val out = Bitmap.createBitmap(src.width, src.height, Bitmap.Config.ARGB_8888)
+        val canvas = android.graphics.Canvas(out)
+        val paint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG)
+        val cm = android.graphics.ColorMatrix()
+        when (preset) {
+            com.instacurate.app.model.EditingPreset.CINEMATIC -> cm.setSaturation(0.92f)
+            com.instacurate.app.model.EditingPreset.VINTAGE_FILM -> {
+                cm.setSaturation(0.84f)
+                val warm = android.graphics.ColorMatrix(floatArrayOf(
+                    1.05f, 0f, 0f, 0f, 8f,
+                    0f, 1.02f, 0f, 0f, 4f,
+                    0f, 0f, 0.92f, 0f, 0f,
+                    0f, 0f, 0f, 1f, 0f
+                ))
+                cm.postConcat(warm)
+            }
+            com.instacurate.app.model.EditingPreset.EDITORIAL -> cm.setSaturation(0.88f)
+            com.instacurate.app.model.EditingPreset.MINIMAL -> cm.setSaturation(0.75f)
+            com.instacurate.app.model.EditingPreset.WARM -> cm.set(floatArrayOf(
+                1.08f, 0f, 0f, 0f, 10f,
+                0f, 1.02f, 0f, 0f, 2f,
+                0f, 0f, 0.9f, 0f, 0f,
+                0f, 0f, 0f, 1f, 0f
+            ))
+            com.instacurate.app.model.EditingPreset.COOL -> cm.set(floatArrayOf(
+                0.92f, 0f, 0f, 0f, 0f,
+                0f, 1.0f, 0f, 0f, 2f,
+                0f, 0f, 1.08f, 0f, 10f,
+                0f, 0f, 0f, 1f, 0f
+            ))
+            com.instacurate.app.model.EditingPreset.MOODY -> cm.setSaturation(0.78f)
+            com.instacurate.app.model.EditingPreset.NATURAL -> Unit
+        }
+        paint.colorFilter = android.graphics.ColorMatrixColorFilter(cm)
+        canvas.drawBitmap(src, 0f, 0f, paint)
+        return out
+    }
+
     /**
      * Exports approved ordered carousel derivatives into MediaStore "Pictures/Next Insta Post"
      * without ever modifying or deleting original photographs. Re-encoding via Bitmap strips EXIF.
@@ -132,10 +169,13 @@ object MediaRepository {
     fun exportToNextInstaPostCollection(
         context: Context,
         slideUris: List<String>,
+        preset: com.instacurate.app.model.EditingPreset = com.instacurate.app.model.EditingPreset.NATURAL,
     ): List<Uri> {
         val exported = mutableListOf<Uri>()
         slideUris.forEachIndexed { idx, uriStr ->
-            val bitmap = decodeSampledBitmap(context, uriStr, 1080) ?: return@forEachIndexed
+            val decoded = decodeSampledBitmap(context, uriStr, 1080) ?: return@forEachIndexed
+            val bitmap = applyPresetToBitmap(decoded, preset)
+            if (bitmap !== decoded) decoded.recycle()
             val num = (idx + 1).toString().padStart(2, '0')
             val values = ContentValues().apply {
                 put(MediaStore.Images.Media.DISPLAY_NAME, "NextInstaPost_${num}_${System.currentTimeMillis()}.jpg")

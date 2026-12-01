@@ -31,13 +31,29 @@ export interface AnalyzeWorkerMessage {
   message?: string;
 }
 
-// Lightweight ImageNet-to-InstaCurate category mapping for MobileNetV3-Small ONNX
-function mapImageNetClassToCategory(classIdx: number): { category: PhotoCategory; tag: string } {
+// ImageNet-1K class index mapping to InstaCurate semantic categories
+function mapImageNetClassToCategory(classIdx: number): { category: PhotoCategory; tag: string } | null {
   if (classIdx >= 923 && classIdx <= 969) return { category: 'food', tag: 'culinary' };
   if (classIdx >= 970 && classIdx <= 980) return { category: 'landscape', tag: 'scenery' };
-  if (classIdx >= 400 && classIdx <= 499) return { category: 'architecture', tag: 'structure' };
+  if (classIdx >= 981 && classIdx <= 998) return { category: 'nature', tag: 'botanical' };
   if (classIdx >= 0 && classIdx <= 397) return { category: 'nature', tag: 'wildlife_nature' };
-  return { category: 'candid_moment', tag: 'scene' };
+  if (
+    [409, 410, 425, 449, 460, 483, 497, 498, 536, 538, 663, 668, 698, 706, 718, 762, 833, 858, 900].includes(classIdx)
+  ) {
+    return { category: 'architecture', tag: 'landmark_structure' };
+  }
+  if (
+    [407, 436, 444, 466, 468, 510, 569, 609, 621, 654, 671, 705, 717, 734, 751, 757, 779, 817, 829, 847, 864, 866, 874].includes(
+      classIdx
+    )
+  ) {
+    return { category: 'street', tag: 'urban_transit' };
+  }
+  if ([470, 504, 530, 549, 605, 620, 732, 759, 809, 846, 892, 904].includes(classIdx)) {
+    return { category: 'detail', tag: 'object_detail' };
+  }
+  // Clothing/portrait-related ImageNet classes let skin/face baseline decide solo vs group
+  return null;
 }
 
 let cachedOrtSession: { run: (feeds: Record<string, unknown>) => Promise<Record<string, { data: Float32Array }>>; inputNames: readonly string[]; outputNames: readonly string[] } | null = null;
@@ -61,6 +77,7 @@ async function ensureNeuralSession(modelUrl: string, expectedSha256?: string) {
   }
 
   const ort = await import('onnxruntime-web/wasm');
+  ort.env.wasm.wasmPaths = '/ort/';
   ort.env.wasm.numThreads = 1;
   const session = await ort.InferenceSession.create(buf, {
     executionProviders: ['wasm'],
@@ -199,12 +216,19 @@ self.onmessage = async (event: MessageEvent<AnalyzeWorkerRequest>) => {
               }
             }
             const mapped = mapImageNetClassToCategory(maxIdx);
-            neuralHint = {
-              category: mapped.category,
-              categoryConfidence: 0.78,
-              secondaryTags: [mapped.tag, 'mobilenet_v3'],
-              modelSource: 'mobilenet_v3_int8',
-            };
+            if (mapped) {
+              neuralHint = {
+                category: mapped.category,
+                categoryConfidence: 0.78,
+                secondaryTags: [mapped.tag, 'mobilenet_v3'],
+                modelSource: 'mobilenet_v3_int8',
+              };
+            } else {
+              neuralHint = {
+                secondaryTags: ['mobilenet_v3'],
+                modelSource: 'mobilenet_v3_int8',
+              };
+            }
           }
         } catch {
           neuralHint = undefined;

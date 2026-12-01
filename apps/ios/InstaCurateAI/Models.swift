@@ -84,7 +84,7 @@ struct PhotoEvent: Identifiable, Codable {
 struct DraftSlide: Identifiable, Codable {
     var id: String { assetId }
     let assetId: String
-    let role: String
+    var role: String
     let score: Double
     let reason: String
 }
@@ -93,9 +93,10 @@ struct CarouselDraft: Identifiable, Codable {
     var id: String { draftId }
     let draftId: String
     let title: String
-    let aesthetic: AestheticType
+    var aesthetic: AestheticType
     var slides: [DraftSlide]
     var captions: [String]
+    var customCaption: String = ""
     let musicSuggestions: [String]
     var approved: Bool = false
 }
@@ -104,6 +105,57 @@ struct UserStyleProfile: Codable {
     var preferredAesthetics: [AestheticType] = [.cinematicTravel, .casualPhotoDump, .editorial]
     var photosPerPost: Int = 6
     var dontRepeatLastPost: Bool = true
+    var personalizationEnabled: Bool = true
     var stripExifOnExport: Bool = true
     var processingMode: ProcessingMode = .automatic
+}
+
+struct UserPreferenceWeights: Codable {
+    var categoryAffinities: [String: Double] = [:]
+    var aestheticAffinities: [String: Double] = [:]
+    var totalFeedbackCount: Int = 0
+}
+
+enum IOSLocalStore {
+    private static let profileKey = "instacurate.styleProfile"
+    private static let weightsKey = "instacurate.prefWeights"
+    private static let exportedKey = "instacurate.exportedIds"
+
+    static func loadProfile() -> UserStyleProfile {
+        guard let data = UserDefaults.standard.data(forKey: profileKey),
+              let decoded = try? JSONDecoder().decode(UserStyleProfile.self, from: data) else {
+            return UserStyleProfile()
+        }
+        return decoded
+    }
+
+    static func saveProfile(_ profile: UserStyleProfile) {
+        if let data = try? JSONEncoder().encode(profile) {
+            UserDefaults.standard.set(data, forKey: profileKey)
+        }
+    }
+
+    static func loadWeights() -> UserPreferenceWeights {
+        guard let data = UserDefaults.standard.data(forKey: weightsKey),
+              let decoded = try? JSONDecoder().decode(UserPreferenceWeights.self, from: data) else {
+            return UserPreferenceWeights()
+        }
+        return decoded
+    }
+
+    static func saveWeights(_ weights: UserPreferenceWeights) {
+        if let data = try? JSONEncoder().encode(weights) {
+            UserDefaults.standard.set(data, forKey: weightsKey)
+        }
+    }
+
+    static func loadExportedIds() -> Set<String> {
+        Set(UserDefaults.standard.stringArray(forKey: exportedKey) ?? [])
+    }
+
+    static func addExportedIds(_ ids: [String]) {
+        var current = loadExportedIds()
+        current.formUnion(ids)
+        UserDefaults.standard.set(Array(current), forKey: exportedKey)
+    }
 }

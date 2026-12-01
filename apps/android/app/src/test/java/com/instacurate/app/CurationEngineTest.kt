@@ -53,4 +53,20 @@ class CurationEngineTest {
             assertFalse(d.slides.any { it.assetId == "p1" })
         }
     }
+
+    @Test
+    fun updatesPreferenceWeightsWithinBounds() {
+        var weights = UserPreferenceWeights()
+        repeat(20) {
+            weights = CurationEngine.applyPreferenceFeedback(
+                weights,
+                category = PhotoCategory.LANDSCAPE,
+                aesthetic = AestheticType.CINEMATIC_TRAVEL,
+                positive = true,
+            )
+        }
+        assertTrue((weights.categoryAffinities[PhotoCategory.LANDSCAPE] ?: 0.0) <= 0.35)
+        assertTrue((weights.categoryAffinities[PhotoCategory.LANDSCAPE] ?: 0.0) > 0.0)
+        assertEquals(20, weights.totalFeedbackCount)
+    }
 }

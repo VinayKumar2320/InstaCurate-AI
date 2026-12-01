@@ -293,9 +293,24 @@ export const DraftWorkspace: React.FC<DraftWorkspaceProps> = ({
                 <strong>{activeDraft.approvalStatus.replace('_', ' ')}</strong>
               </div>
             </div>
-            <button className="btn btn-primary btn-sm" onClick={() => setSubView('export')}>
-              Approve & Export
-            </button>
+            <div className="row">
+              <button
+                className="btn btn-sm"
+                onClick={() => {
+                  onRecordFeedback({
+                    action: 'draft_rejected',
+                    draftId: activeDraft.draftId,
+                    aesthetic: activeDraft.aesthetic,
+                  });
+                  onRegenerateDrafts();
+                }}
+              >
+                Skip / Regenerate
+              </button>
+              <button className="btn btn-primary btn-sm" onClick={() => setSubView('export')}>
+                Approve & Export
+              </button>
+            </div>
           </div>
 
           <div className="carousel-strip">
@@ -531,6 +546,15 @@ export const DraftWorkspace: React.FC<DraftWorkspaceProps> = ({
                     onChange={(e) => {
                       const val = Number(e.target.value);
                       updateSlideEdits({ [field]: val });
+                      if (field === 'temperature' || field === 'contrast') {
+                        onRecordFeedback({
+                          action: 'edit_adjusted',
+                          assetId: activeSlide.assetId,
+                          draftId: activeDraft.draftId,
+                          warmthDelta: field === 'temperature' ? val : undefined,
+                          contrastDelta: field === 'contrast' ? val : undefined,
+                        });
+                      }
                     }}
                   />
                   <span className="micro">{activeSlide.edits[field].toFixed(field === 'rotationDeg' ? 1 : 2)}</span>

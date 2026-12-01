@@ -11,6 +11,17 @@ enum class AestheticType(val label: String) {
     CANDID_SOCIAL("Candid Social"),
 }
 
+enum class EditingPreset(val label: String) {
+    NATURAL("Natural"),
+    CINEMATIC("Cinematic"),
+    VINTAGE_FILM("Vintage Film"),
+    EDITORIAL("Editorial"),
+    MINIMAL("Minimal"),
+    WARM("Warm"),
+    COOL("Cool"),
+    MOODY("Moody"),
+}
+
 enum class PhotoCategory {
     SOLO_PORTRAIT,
     GROUP_PHOTO,
@@ -60,6 +71,7 @@ data class PhotoAnalysis(
     val cropFit: Double,
     val aestheticScore: Double,
     val faceCount: Int = 0,
+    val modelSource: String = "cv_baseline",
 )
 
 data class DuplicateCluster(
@@ -88,11 +100,20 @@ data class CarouselDraft(
     val draftId: String,
     val title: String,
     val aesthetic: AestheticType,
+    val preset: EditingPreset = EditingPreset.NATURAL,
     val slides: List<DraftSlide>,
     val captions: List<String>,
+    val selectedCaptionIndex: Int = 0,
+    val customCaption: String? = null,
     val musicSuggestions: List<String>,
     val approved: Boolean = false,
     val exportedToCollection: Boolean = false,
+)
+
+data class UserPreferenceWeights(
+    val categoryAffinities: Map<PhotoCategory, Double> = emptyMap(),
+    val aestheticAffinities: Map<AestheticType, Double> = emptyMap(),
+    val totalFeedbackCount: Int = 0,
 )
 
 data class UserStyleConfig(
@@ -103,6 +124,8 @@ data class UserStyleConfig(
     ),
     val photosPerPost: Int = 6,
     val dontRepeatLastPost: Boolean = true,
+    val personalizationEnabled: Boolean = true,
     val stripExifOnExport: Boolean = true,
     val processingMode: ProcessingMode = ProcessingMode.AUTOMATIC,
+    val neuralVisionEnabled: Boolean = false,
 )

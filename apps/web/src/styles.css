@@ -93,7 +93,8 @@ button, input, select, textarea {
   gap: 10px;
   font-weight: 700;
   letter-spacing: -0.02em;
-  font-size: 1.05rem;
+  font-size: 0.98rem;
+  white-space: nowrap;
 }
 
 .brand-mark img {

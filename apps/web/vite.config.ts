@@ -3,13 +3,38 @@ import react from '@vitejs/plugin-react';
 import fs from 'node:fs';
 import path from 'node:path';
 
-function offlineServiceWorkerPlugin(): Plugin {
+function offlineServiceWorkerAndOrtPlugin(): Plugin {
+  const ortDistDir = path.resolve(__dirname, 'node_modules/onnxruntime-web/dist');
+  const ortFiles = ['ort-wasm-simd-threaded.wasm', 'ort-wasm-simd-threaded.mjs'];
+
   return {
-    name: 'instacurate-offline-sw',
-    apply: 'build',
+    name: 'instacurate-offline-sw-and-ort',
+    configureServer(server) {
+      server.middlewares.use('/ort', (req, res, next) => {
+        const cleanName = (req.url ?? '').split('?')[0]?.replace(/^\/+/, '');
+        if (!cleanName || !ortFiles.includes(cleanName)) return next();
+        const filePath = path.join(ortDistDir, cleanName);
+        if (!fs.existsSync(filePath)) return next();
+        res.setHeader(
+          'Content-Type',
+          cleanName.endsWith('.wasm') ? 'application/wasm' : 'application/javascript; charset=utf-8'
+        );
+        fs.createReadStream(filePath).pipe(res);
+      });
+    },
     closeBundle() {
       const distDir = path.resolve(__dirname, 'dist');
       if (!fs.existsSync(distDir)) return;
+
+      // Copy stable non-hashed ONNX WASM runtime files to /dist/ort/
+      const targetOrtDir = path.join(distDir, 'ort');
+      fs.mkdirSync(targetOrtDir, { recursive: true });
+      for (const f of ortFiles) {
+        const src = path.join(ortDistDir, f);
+        if (fs.existsSync(src)) {
+          fs.copyFileSync(src, path.join(targetOrtDir, f));
+        }
+      }
 
       const shellUrls: string[] = ['/'];
       const walk = (dir: string, prefix = '') => {
@@ -18,8 +43,13 @@ function offlineServiceWorkerPlugin(): Plugin {
           if (entry.isDirectory()) {
             walk(path.join(dir, entry.name), rel);
           } else {
-            // Precache core app shell; keep optional heavy .wasm/.onnx lazy-cached on demand
-            if (!rel.endsWith('.wasm') && !rel.endsWith('.onnx') && rel !== '/sw.js') {
+            if (
+              !rel.endsWith('.wasm') &&
+              !rel.endsWith('.onnx') &&
+              !rel.startsWith('/ort/') &&
+              rel !== '/sw.js' &&
+              rel !== '/_headers'
+            ) {
               shellUrls.push(rel);
             }
           }
@@ -52,7 +82,7 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
-  if (url.pathname.endsWith('.wasm') || url.pathname.endsWith('.onnx')) {
+  if (url.pathname.endsWith('.wasm') || url.pathname.endsWith('.onnx') || url.pathname.startsWith('/ort/')) {
     event.respondWith(
       caches.open(RUNTIME_CACHE).then(async (cache) => {
         const hit = await cache.match(event.request);
@@ -85,7 +115,7 @@ self.addEventListener('fetch', (event) => {
 }
 
 export default defineConfig({
-  plugins: [react(), offlineServiceWorkerPlugin()],
+  plugins: [react(), offlineServiceWorkerAndOrtPlugin()],
   worker: {
     format: 'es',
   },
