@@ -234,7 +234,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
       <section className="card" style={{ marginBottom: 20 }}>
         <h3 style={{ marginBottom: 10 }}>Platform Capability Comparison</h3>
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex={0} role="region" aria-label="Platform capability comparison">
           <table>
             <thead>
               <tr>

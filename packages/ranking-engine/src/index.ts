@@ -156,9 +156,9 @@ export function scorePhotoForAesthetic(
   if (styleProfile.preferredColorPalette === 'cool' && q.warmth < -0.08) personalPref += 0.08;
 
   if (styleProfile.personalizationEnabled) {
-    personalPref += learnedPref.categoryAffinities[analysis.category] ?? 0;
-    personalPref += learnedPref.warmthPreferenceBias * q.warmth * 0.4;
-    personalPref += learnedPref.contrastPreferenceBias * (q.contrast - 0.5) * 0.4;
+    personalPref += (learnedPref.categoryAffinities[analysis.category] ?? 0) * 1.4;
+    personalPref += learnedPref.warmthPreferenceBias * q.warmth * 0.45;
+    personalPref += learnedPref.contrastPreferenceBias * (q.contrast - 0.5) * 0.45;
   }
   personalPref = clamp01(personalPref);
 

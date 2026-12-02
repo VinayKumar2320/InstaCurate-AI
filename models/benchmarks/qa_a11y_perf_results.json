@@ -1,0 +1,20 @@
+{
+  "startupLatencyMs": {
+    "cold_p50": 368.2,
+    "cold_p95": 3542.9,
+    "warm_p50": 96.4,
+    "warm_p95": 394.0
+  },
+  "browser50RealJpegsMs": 1849.1,
+  "browserHeapMb": {
+    "usedMb": 28.8,
+    "totalMb": 32.7
+  },
+  "accessibility": {
+    "landingLightViolations": [],
+    "landingDarkViolations": [],
+    "studioAppViolations": [],
+    "touchTargetsUnder36px": [],
+    "keyboardFocusedTagAfterTab": "BUTTON"
+  }
+}

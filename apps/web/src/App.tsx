@@ -258,10 +258,13 @@ export const App: React.FC = () => {
       const updatedAnalyses = new Map(analyses);
       const pinnedIds = new Set<string>(drafts.flatMap((d) => d.photos.map((p) => p.assetId)));
       let currJob = job;
+      let succeededCount = 0;
+      const failedItems: string[] = [];
 
       worker.onmessage = async (ev: MessageEvent<AnalyzeWorkerMessage>) => {
         const msg = ev.data;
         if (msg.type === 'item_done' && msg.result && msg.assetId) {
+          succeededCount += 1;
           updatedAnalyses.set(msg.assetId, msg.result);
           setAnalyses(new Map(updatedAnalyses));
           await localDb.saveAnalyses([msg.result]);
@@ -278,6 +281,8 @@ export const App: React.FC = () => {
           if (msg.thumbnailBlob) {
             const thumbObjUrl = URL.createObjectURL(msg.thumbnailBlob);
             setThumbUrls((prev) => {
+              const oldUrl = prev.get(msg.assetId!);
+              if (oldUrl) URL.revokeObjectURL(oldUrl);
               const next = new Map(prev);
               next.set(msg.assetId!, thumbObjUrl);
               return next;
@@ -301,11 +306,22 @@ export const App: React.FC = () => {
         } else if (msg.type === 'progress') {
           currJob = advanceJobCheckpoint(currJob, msg.processed ?? 0);
           setActiveJob(currJob);
+        } else if (msg.type === 'error') {
+          const target = msg.assetId ? mergedAssetsMap.get(msg.assetId) : undefined;
+          const label = target?.fileName ?? msg.assetId ?? 'file';
+          failedItems.push(`${label} (${msg.message ?? 'unsupported format'})`);
+          if (target) {
+            mergedAssetsMap.delete(target.id);
+          }
+          currJob = advanceJobCheckpoint(currJob, msg.processed ?? 0, msg.assetId);
+          setActiveJob(currJob);
+          await localDb.saveJob(currJob);
         } else if (msg.type === 'batch_complete') {
           worker.terminate();
           workerRef.current = null;
           const finalAssets = Array.from(mergedAssetsMap.values());
           setAssets(finalAssets);
+          await localDb.saveAssets(finalAssets);
 
           const detectedClusters = detectDuplicateClusters(finalAssets, updatedAnalyses);
           setClusters(detectedClusters);
@@ -315,9 +331,21 @@ export const App: React.FC = () => {
           setEvents(discoveredEvents);
           await localDb.saveEvents(discoveredEvents);
 
-          await runDraftGeneration(finalAssets, updatedAnalyses, detectedClusters);
+          if (finalAssets.length > 0 && updatedAnalyses.size > 0) {
+            await runDraftGeneration(finalAssets, updatedAnalyses, detectedClusters);
+          }
           setActiveJob(null);
-          setStatusBanner(`Analyzed ${incoming.length} photos locally. 3 drafts ready.`);
+
+          if (succeededCount === 0 && failedItems.length > 0) {
+            setStatusBanner(
+              `Could not process ${failedItems.length} file(s): ${failedItems.slice(0, 2).join(', ')}. Use JPEG, PNG, or WebP images.`
+            );
+            return;
+          }
+
+          const warnSuffix =
+            failedItems.length > 0 ? ` (${failedItems.length} corrupted/unsupported file(s) skipped)` : '';
+          setStatusBanner(`Analyzed ${succeededCount || incoming.length} photos locally. 3 drafts ready.${warnSuffix}`);
 
           if (
             settings.notificationsEnabled &&
@@ -325,7 +353,7 @@ export const App: React.FC = () => {
             Notification.permission === 'granted'
           ) {
             new Notification('InstaCurate AI', {
-              body: `Your ${incoming.length} photographs have 3 distinct Instagram drafts ready.`,
+              body: `Your ${succeededCount || incoming.length} photographs have 3 distinct Instagram drafts ready.`,
               icon: '/icons/icon-192.png',
             });
           }
@@ -337,7 +365,8 @@ export const App: React.FC = () => {
         type: 'analyze_batch',
         assets: incoming,
         alreadyAnalyzedIds: Array.from(analyses.keys()),
-        enableNeuralModel: settings.neuralVisionEnabled && settings.allowOptionalNetwork,
+        enableNeuralModel: settings.neuralVisionEnabled,
+        allowNetworkFetch: settings.allowOptionalNetwork,
         modelUrl: '/models/mobilenet_v3_small_int8.onnx',
         expectedSha256: 'ad4a68661dd5d68b923f47cc33529dd75237a5168575cf401dfec84db40b9e10',
       });
@@ -352,9 +381,27 @@ export const App: React.FC = () => {
 
     const batch: Array<{ asset: PhotoAssetReference; blob: Blob }> = [];
     for (const f of fileArr) {
-      const exif = f.type.includes('jpeg') || f.name.toLowerCase().endsWith('.jpg') || f.name.toLowerCase().endsWith('.jpeg')
-        ? await parseJpegExif(f)
-        : { orientation: 1 };
+      const lower = f.name.toLowerCase();
+      const isRaw = /\.(dng|cr2|cr3|nef|arw|rw2|orf|raw)$/i.test(lower);
+      const inferredMime =
+        f.type ||
+        (lower.endsWith('.png')
+          ? 'image/png'
+          : lower.endsWith('.webp')
+            ? 'image/webp'
+            : lower.endsWith('.heic') || lower.endsWith('.heif')
+              ? 'image/heic'
+              : lower.endsWith('.jpg') || lower.endsWith('.jpeg')
+                ? 'image/jpeg'
+                : isRaw
+                  ? 'image/x-raw'
+                  : 'application/octet-stream');
+      const isSupportedImage =
+        !isRaw && (inferredMime.startsWith('image/') || /\.(jpe?g|png|webp|heic|heif|gif|bmp|avif)$/i.test(lower));
+      const exif =
+        inferredMime.includes('jpeg') || lower.endsWith('.jpg') || lower.endsWith('.jpeg')
+          ? await parseJpegExif(f)
+          : { orientation: 1 };
       const id = `web_${f.name}_${f.size}_${f.lastModified}`;
       const ts = exif.createdAt ?? f.lastModified ?? Date.now();
       batch.push({
@@ -364,7 +411,7 @@ export const App: React.FC = () => {
           platform: 'web',
           nativeUri: `picker://${f.name}`,
           fileName: f.name,
-          mimeType: f.type || 'image/jpeg',
+          mimeType: inferredMime,
           width: 0,
           height: 0,
           orientation: exif.orientation,
@@ -374,7 +421,7 @@ export const App: React.FC = () => {
           location: exif.location,
           isFavorite: false,
           albumNames: ['Selected Photos'],
-          mediaType: f.type.startsWith('image/') ? 'image' : 'unsupported',
+          mediaType: isSupportedImage ? 'image' : 'unsupported',
           accessible: true,
         },
         blob: f,
@@ -893,7 +940,10 @@ export const App: React.FC = () => {
             storageStats={storageStats}
             onClearThumbnails={async () => {
               await localDb.clearThumbnails();
-              setThumbUrls(new Map());
+              setThumbUrls((prev) => {
+                for (const u of prev.values()) URL.revokeObjectURL(u);
+                return new Map();
+              });
               await refreshStorageStats();
               setStatusBanner('Thumbnail cache cleared. Original device photos untouched.');
             }}
@@ -904,7 +954,10 @@ export const App: React.FC = () => {
               setClusters([]);
               setEvents([]);
               setDrafts([]);
-              setThumbUrls(new Map());
+              setThumbUrls((prev) => {
+                for (const u of prev.values()) URL.revokeObjectURL(u);
+                return new Map();
+              });
               await refreshStorageStats();
               setStatusBanner('All local analysis & draft data deleted.');
             }}

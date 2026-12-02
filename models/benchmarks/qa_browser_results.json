@@ -1,0 +1,666 @@
+[
+  {
+    "testId": "chromium-LP-01",
+    "browser": "chromium",
+    "viewport": "1280x840",
+    "feature": "Landing Page & Screenshots",
+    "status": "PASS",
+    "detail": "HTTP 200, cold load 1898.1ms, broken imgs=[]"
+  },
+  {
+    "testId": "chromium-UI-01",
+    "browser": "chromium",
+    "viewport": "1280x840",
+    "feature": "Theme Toggle (Light/Dark)",
+    "status": "PASS",
+    "detail": "data-theme=dark"
+  },
+  {
+    "testId": "chromium-ONB-01",
+    "browser": "chromium",
+    "viewport": "1280x840",
+    "feature": "Onboarding Aesthetic Profile",
+    "status": "PASS",
+    "detail": "Selected Vintage Film and saved to IndexedDB"
+  },
+  {
+    "testId": "chromium-DEMO-01",
+    "browser": "chromium",
+    "viewport": "1280x840",
+    "feature": "Demo Pack Analysis & 3 Drafts",
+    "status": "PASS",
+    "detail": "10 demo photos -> Stage 1 + 3 drafts"
+  },
+  {
+    "testId": "chromium-STG1-01",
+    "browser": "chromium",
+    "viewport": "1280x840",
+    "feature": "Stage 1 Exclusion & Manual Recover",
+    "status": "PASS",
+    "detail": "Screenshot excluded and manually recovered"
+  },
+  {
+    "testId": "chromium-AI-01",
+    "browser": "chromium",
+    "viewport": "1280x840",
+    "feature": "Real JPEG Analysis + MobileNetV3 + Zero Uploads",
+    "status": "PASS",
+    "detail": "10 real JPEGs analyzed, external uploads=0"
+  },
+  {
+    "testId": "chromium-EVT-01",
+    "browser": "chromium",
+    "viewport": "1280x840",
+    "feature": "Memories & Event Details Navigation",
+    "status": "PASS",
+    "detail": "5 discovered events"
+  },
+  {
+    "testId": "chromium-DRF-01",
+    "browser": "chromium",
+    "viewport": "1280x840",
+    "feature": "Three Distinct Drafts Displayed",
+    "status": "PASS",
+    "detail": "B=True, C=True"
+  },
+  {
+    "testId": "chromium-EDT-01",
+    "browser": "chromium",
+    "viewport": "1280x840",
+    "feature": "Carousel Reorder",
+    "status": "PASS",
+    "detail": "Moved slide #1 down"
+  },
+  {
+    "testId": "chromium-EDT-02",
+    "browser": "chromium",
+    "viewport": "1280x840",
+    "feature": "Nondestructive Photo Editor Presets & Reset",
+    "status": "PASS",
+    "detail": "Applied vintage film, toggled original, reset"
+  },
+  {
+    "testId": "chromium-CAP-01",
+    "browser": "chromium",
+    "viewport": "1280x840",
+    "feature": "Captions & Music Suggestions",
+    "status": "PASS",
+    "detail": "Captions and music panel rendered"
+  },
+  {
+    "testId": "chromium-EXP-01",
+    "browser": "chromium",
+    "viewport": "1280x840",
+    "feature": "Ordered ZIP Export & Safe Filenames",
+    "status": "PASS",
+    "detail": "ZIP entries=8, safe_names=True"
+  },
+  {
+    "testId": "chromium-SET-01",
+    "browser": "chromium",
+    "viewport": "1280x840",
+    "feature": "Profile, Trends & Storage Management",
+    "status": "PASS",
+    "detail": "trends=True, storage=True"
+  },
+  {
+    "testId": "chromium-PER-01",
+    "browser": "chromium",
+    "viewport": "1280x840",
+    "feature": "IndexedDB Persistence & Warm Reload",
+    "status": "PASS",
+    "detail": "warm reload 563.3ms, count=20"
+  },
+  {
+    "testId": "chromium-NEG-01",
+    "browser": "chromium",
+    "viewport": "1280x840",
+    "feature": "Corrupted Image Upload Graceful Recovery",
+    "status": "PASS",
+    "detail": "banner=True"
+  },
+  {
+    "testId": "chromium-UX-01",
+    "browser": "chromium",
+    "viewport": "1280x840",
+    "feature": "Responsive Layout (Zero Horizontal Overflow)",
+    "status": "PASS",
+    "detail": "overflow=False"
+  },
+  {
+    "testId": "chromium-OFF-01",
+    "browser": "chromium",
+    "viewport": "1280x840",
+    "feature": "Offline Reload via Service Worker",
+    "status": "PASS",
+    "detail": "sw_active=True, offline_ok=True"
+  },
+  {
+    "testId": "chromium-ERR-01",
+    "browser": "chromium",
+    "viewport": "1280x840",
+    "feature": "Zero Browser Console / Page Errors",
+    "status": "PASS",
+    "detail": "consoleErrors=[], pageErrors=[]"
+  },
+  {
+    "testId": "chromium-LP-01",
+    "browser": "chromium",
+    "viewport": "412x915",
+    "feature": "Landing Page & Screenshots",
+    "status": "PASS",
+    "detail": "HTTP 200, cold load 950.4ms, broken imgs=[]"
+  },
+  {
+    "testId": "chromium-UI-01",
+    "browser": "chromium",
+    "viewport": "412x915",
+    "feature": "Theme Toggle (Light/Dark)",
+    "status": "PASS",
+    "detail": "data-theme=dark"
+  },
+  {
+    "testId": "chromium-ONB-01",
+    "browser": "chromium",
+    "viewport": "412x915",
+    "feature": "Onboarding Aesthetic Profile",
+    "status": "PASS",
+    "detail": "Selected Vintage Film and saved to IndexedDB"
+  },
+  {
+    "testId": "chromium-DEMO-01",
+    "browser": "chromium",
+    "viewport": "412x915",
+    "feature": "Demo Pack Analysis & 3 Drafts",
+    "status": "PASS",
+    "detail": "10 demo photos -> Stage 1 + 3 drafts"
+  },
+  {
+    "testId": "chromium-STG1-01",
+    "browser": "chromium",
+    "viewport": "412x915",
+    "feature": "Stage 1 Exclusion & Manual Recover",
+    "status": "PASS",
+    "detail": "Screenshot excluded and manually recovered"
+  },
+  {
+    "testId": "chromium-AI-01",
+    "browser": "chromium",
+    "viewport": "412x915",
+    "feature": "Real JPEG Analysis + MobileNetV3 + Zero Uploads",
+    "status": "PASS",
+    "detail": "10 real JPEGs analyzed, external uploads=0"
+  },
+  {
+    "testId": "chromium-EVT-01",
+    "browser": "chromium",
+    "viewport": "412x915",
+    "feature": "Memories & Event Details Navigation",
+    "status": "PASS",
+    "detail": "5 discovered events"
+  },
+  {
+    "testId": "chromium-DRF-01",
+    "browser": "chromium",
+    "viewport": "412x915",
+    "feature": "Three Distinct Drafts Displayed",
+    "status": "PASS",
+    "detail": "B=True, C=True"
+  },
+  {
+    "testId": "chromium-EDT-01",
+    "browser": "chromium",
+    "viewport": "412x915",
+    "feature": "Carousel Reorder",
+    "status": "PASS",
+    "detail": "Moved slide #1 down"
+  },
+  {
+    "testId": "chromium-EDT-02",
+    "browser": "chromium",
+    "viewport": "412x915",
+    "feature": "Nondestructive Photo Editor Presets & Reset",
+    "status": "PASS",
+    "detail": "Applied vintage film, toggled original, reset"
+  },
+  {
+    "testId": "chromium-CAP-01",
+    "browser": "chromium",
+    "viewport": "412x915",
+    "feature": "Captions & Music Suggestions",
+    "status": "PASS",
+    "detail": "Captions and music panel rendered"
+  },
+  {
+    "testId": "chromium-EXP-01",
+    "browser": "chromium",
+    "viewport": "412x915",
+    "feature": "Ordered ZIP Export & Safe Filenames",
+    "status": "PASS",
+    "detail": "ZIP entries=8, safe_names=True"
+  },
+  {
+    "testId": "chromium-SET-01",
+    "browser": "chromium",
+    "viewport": "412x915",
+    "feature": "Profile, Trends & Storage Management",
+    "status": "PASS",
+    "detail": "trends=True, storage=True"
+  },
+  {
+    "testId": "chromium-PER-01",
+    "browser": "chromium",
+    "viewport": "412x915",
+    "feature": "IndexedDB Persistence & Warm Reload",
+    "status": "PASS",
+    "detail": "warm reload 564.4ms, count=20"
+  },
+  {
+    "testId": "chromium-UX-01",
+    "browser": "chromium",
+    "viewport": "412x915",
+    "feature": "Responsive Layout (Zero Horizontal Overflow)",
+    "status": "PASS",
+    "detail": "overflow=False"
+  },
+  {
+    "testId": "chromium-OFF-01",
+    "browser": "chromium",
+    "viewport": "412x915",
+    "feature": "Offline Reload via Service Worker",
+    "status": "PASS",
+    "detail": "sw_active=True, offline_ok=True"
+  },
+  {
+    "testId": "chromium-ERR-01",
+    "browser": "chromium",
+    "viewport": "412x915",
+    "feature": "Zero Browser Console / Page Errors",
+    "status": "PASS",
+    "detail": "consoleErrors=[], pageErrors=[]"
+  },
+  {
+    "testId": "firefox-LP-01",
+    "browser": "firefox",
+    "viewport": "1280x840",
+    "feature": "Landing Page & Screenshots",
+    "status": "PASS",
+    "detail": "HTTP 200, cold load 1108.7ms, broken imgs=[]"
+  },
+  {
+    "testId": "firefox-UI-01",
+    "browser": "firefox",
+    "viewport": "1280x840",
+    "feature": "Theme Toggle (Light/Dark)",
+    "status": "PASS",
+    "detail": "data-theme=dark"
+  },
+  {
+    "testId": "firefox-ONB-01",
+    "browser": "firefox",
+    "viewport": "1280x840",
+    "feature": "Onboarding Aesthetic Profile",
+    "status": "PASS",
+    "detail": "Selected Vintage Film and saved to IndexedDB"
+  },
+  {
+    "testId": "firefox-DEMO-01",
+    "browser": "firefox",
+    "viewport": "1280x840",
+    "feature": "Demo Pack Analysis & 3 Drafts",
+    "status": "PASS",
+    "detail": "10 demo photos -> Stage 1 + 3 drafts"
+  },
+  {
+    "testId": "firefox-STG1-01",
+    "browser": "firefox",
+    "viewport": "1280x840",
+    "feature": "Stage 1 Exclusion & Manual Recover",
+    "status": "PASS",
+    "detail": "Screenshot excluded and manually recovered"
+  },
+  {
+    "testId": "firefox-AI-01",
+    "browser": "firefox",
+    "viewport": "1280x840",
+    "feature": "Real JPEG Analysis + MobileNetV3 + Zero Uploads",
+    "status": "PASS",
+    "detail": "10 real JPEGs analyzed, external uploads=0"
+  },
+  {
+    "testId": "firefox-EVT-01",
+    "browser": "firefox",
+    "viewport": "1280x840",
+    "feature": "Memories & Event Details Navigation",
+    "status": "PASS",
+    "detail": "5 discovered events"
+  },
+  {
+    "testId": "firefox-DRF-01",
+    "browser": "firefox",
+    "viewport": "1280x840",
+    "feature": "Three Distinct Drafts Displayed",
+    "status": "PASS",
+    "detail": "B=True, C=True"
+  },
+  {
+    "testId": "firefox-EDT-01",
+    "browser": "firefox",
+    "viewport": "1280x840",
+    "feature": "Carousel Reorder",
+    "status": "PASS",
+    "detail": "Moved slide #1 down"
+  },
+  {
+    "testId": "firefox-EDT-02",
+    "browser": "firefox",
+    "viewport": "1280x840",
+    "feature": "Nondestructive Photo Editor Presets & Reset",
+    "status": "PASS",
+    "detail": "Applied vintage film, toggled original, reset"
+  },
+  {
+    "testId": "firefox-CAP-01",
+    "browser": "firefox",
+    "viewport": "1280x840",
+    "feature": "Captions & Music Suggestions",
+    "status": "PASS",
+    "detail": "Captions and music panel rendered"
+  },
+  {
+    "testId": "firefox-EXP-01",
+    "browser": "firefox",
+    "viewport": "1280x840",
+    "feature": "Ordered ZIP Export & Safe Filenames",
+    "status": "PASS",
+    "detail": "ZIP entries=8, safe_names=True"
+  },
+  {
+    "testId": "firefox-SET-01",
+    "browser": "firefox",
+    "viewport": "1280x840",
+    "feature": "Profile, Trends & Storage Management",
+    "status": "PASS",
+    "detail": "trends=True, storage=True"
+  },
+  {
+    "testId": "firefox-PER-01",
+    "browser": "firefox",
+    "viewport": "1280x840",
+    "feature": "IndexedDB Persistence & Warm Reload",
+    "status": "PASS",
+    "detail": "warm reload 631.1ms, count=20"
+  },
+  {
+    "testId": "firefox-UX-01",
+    "browser": "firefox",
+    "viewport": "1280x840",
+    "feature": "Responsive Layout (Zero Horizontal Overflow)",
+    "status": "PASS",
+    "detail": "overflow=False"
+  },
+  {
+    "testId": "firefox-ERR-01",
+    "browser": "firefox",
+    "viewport": "1280x840",
+    "feature": "Zero Browser Console / Page Errors",
+    "status": "PASS",
+    "detail": "consoleErrors=[], pageErrors=[]"
+  },
+  {
+    "testId": "webkit-LP-01",
+    "browser": "webkit",
+    "viewport": "390x844",
+    "feature": "Landing Page & Screenshots",
+    "status": "PASS",
+    "detail": "HTTP 200, cold load 1004.5ms, broken imgs=[]"
+  },
+  {
+    "testId": "webkit-UI-01",
+    "browser": "webkit",
+    "viewport": "390x844",
+    "feature": "Theme Toggle (Light/Dark)",
+    "status": "PASS",
+    "detail": "data-theme=dark"
+  },
+  {
+    "testId": "webkit-ONB-01",
+    "browser": "webkit",
+    "viewport": "390x844",
+    "feature": "Onboarding Aesthetic Profile",
+    "status": "PASS",
+    "detail": "Selected Vintage Film and saved to IndexedDB"
+  },
+  {
+    "testId": "webkit-DEMO-01",
+    "browser": "webkit",
+    "viewport": "390x844",
+    "feature": "Demo Pack Analysis & 3 Drafts",
+    "status": "PASS",
+    "detail": "10 demo photos -> Stage 1 + 3 drafts"
+  },
+  {
+    "testId": "webkit-STG1-01",
+    "browser": "webkit",
+    "viewport": "390x844",
+    "feature": "Stage 1 Exclusion & Manual Recover",
+    "status": "PASS",
+    "detail": "Screenshot excluded and manually recovered"
+  },
+  {
+    "testId": "webkit-AI-01",
+    "browser": "webkit",
+    "viewport": "390x844",
+    "feature": "Real JPEG Analysis + MobileNetV3 + Zero Uploads",
+    "status": "PASS",
+    "detail": "10 real JPEGs analyzed, external uploads=0"
+  },
+  {
+    "testId": "webkit-EVT-01",
+    "browser": "webkit",
+    "viewport": "390x844",
+    "feature": "Memories & Event Details Navigation",
+    "status": "PASS",
+    "detail": "5 discovered events"
+  },
+  {
+    "testId": "webkit-DRF-01",
+    "browser": "webkit",
+    "viewport": "390x844",
+    "feature": "Three Distinct Drafts Displayed",
+    "status": "PASS",
+    "detail": "B=True, C=True"
+  },
+  {
+    "testId": "webkit-EDT-01",
+    "browser": "webkit",
+    "viewport": "390x844",
+    "feature": "Carousel Reorder",
+    "status": "PASS",
+    "detail": "Moved slide #1 down"
+  },
+  {
+    "testId": "webkit-EDT-02",
+    "browser": "webkit",
+    "viewport": "390x844",
+    "feature": "Nondestructive Photo Editor Presets & Reset",
+    "status": "PASS",
+    "detail": "Applied vintage film, toggled original, reset"
+  },
+  {
+    "testId": "webkit-CAP-01",
+    "browser": "webkit",
+    "viewport": "390x844",
+    "feature": "Captions & Music Suggestions",
+    "status": "PASS",
+    "detail": "Captions and music panel rendered"
+  },
+  {
+    "testId": "webkit-EXP-01",
+    "browser": "webkit",
+    "viewport": "390x844",
+    "feature": "Ordered ZIP Export & Safe Filenames",
+    "status": "PASS",
+    "detail": "ZIP entries=8, safe_names=True"
+  },
+  {
+    "testId": "webkit-SET-01",
+    "browser": "webkit",
+    "viewport": "390x844",
+    "feature": "Profile, Trends & Storage Management",
+    "status": "PASS",
+    "detail": "trends=True, storage=True"
+  },
+  {
+    "testId": "webkit-PER-01",
+    "browser": "webkit",
+    "viewport": "390x844",
+    "feature": "IndexedDB Persistence & Warm Reload",
+    "status": "PASS",
+    "detail": "warm reload 548.1ms, count=20"
+  },
+  {
+    "testId": "webkit-UX-01",
+    "browser": "webkit",
+    "viewport": "390x844",
+    "feature": "Responsive Layout (Zero Horizontal Overflow)",
+    "status": "PASS",
+    "detail": "overflow=False"
+  },
+  {
+    "testId": "webkit-ERR-01",
+    "browser": "webkit",
+    "viewport": "390x844",
+    "feature": "Zero Browser Console / Page Errors",
+    "status": "PASS",
+    "detail": "consoleErrors=[], pageErrors=[]"
+  },
+  {
+    "testId": "webkit-LP-01",
+    "browser": "webkit",
+    "viewport": "844x390",
+    "feature": "Landing Page & Screenshots",
+    "status": "PASS",
+    "detail": "HTTP 200, cold load 823.2ms, broken imgs=[]"
+  },
+  {
+    "testId": "webkit-UI-01",
+    "browser": "webkit",
+    "viewport": "844x390",
+    "feature": "Theme Toggle (Light/Dark)",
+    "status": "PASS",
+    "detail": "data-theme=dark"
+  },
+  {
+    "testId": "webkit-ONB-01",
+    "browser": "webkit",
+    "viewport": "844x390",
+    "feature": "Onboarding Aesthetic Profile",
+    "status": "PASS",
+    "detail": "Selected Vintage Film and saved to IndexedDB"
+  },
+  {
+    "testId": "webkit-DEMO-01",
+    "browser": "webkit",
+    "viewport": "844x390",
+    "feature": "Demo Pack Analysis & 3 Drafts",
+    "status": "PASS",
+    "detail": "10 demo photos -> Stage 1 + 3 drafts"
+  },
+  {
+    "testId": "webkit-STG1-01",
+    "browser": "webkit",
+    "viewport": "844x390",
+    "feature": "Stage 1 Exclusion & Manual Recover",
+    "status": "PASS",
+    "detail": "Screenshot excluded and manually recovered"
+  },
+  {
+    "testId": "webkit-AI-01",
+    "browser": "webkit",
+    "viewport": "844x390",
+    "feature": "Real JPEG Analysis + MobileNetV3 + Zero Uploads",
+    "status": "PASS",
+    "detail": "10 real JPEGs analyzed, external uploads=0"
+  },
+  {
+    "testId": "webkit-EVT-01",
+    "browser": "webkit",
+    "viewport": "844x390",
+    "feature": "Memories & Event Details Navigation",
+    "status": "PASS",
+    "detail": "5 discovered events"
+  },
+  {
+    "testId": "webkit-DRF-01",
+    "browser": "webkit",
+    "viewport": "844x390",
+    "feature": "Three Distinct Drafts Displayed",
+    "status": "PASS",
+    "detail": "B=True, C=True"
+  },
+  {
+    "testId": "webkit-EDT-01",
+    "browser": "webkit",
+    "viewport": "844x390",
+    "feature": "Carousel Reorder",
+    "status": "PASS",
+    "detail": "Moved slide #1 down"
+  },
+  {
+    "testId": "webkit-EDT-02",
+    "browser": "webkit",
+    "viewport": "844x390",
+    "feature": "Nondestructive Photo Editor Presets & Reset",
+    "status": "PASS",
+    "detail": "Applied vintage film, toggled original, reset"
+  },
+  {
+    "testId": "webkit-CAP-01",
+    "browser": "webkit",
+    "viewport": "844x390",
+    "feature": "Captions & Music Suggestions",
+    "status": "PASS",
+    "detail": "Captions and music panel rendered"
+  },
+  {
+    "testId": "webkit-EXP-01",
+    "browser": "webkit",
+    "viewport": "844x390",
+    "feature": "Ordered ZIP Export & Safe Filenames",
+    "status": "PASS",
+    "detail": "ZIP entries=8, safe_names=True"
+  },
+  {
+    "testId": "webkit-SET-01",
+    "browser": "webkit",
+    "viewport": "844x390",
+    "feature": "Profile, Trends & Storage Management",
+    "status": "PASS",
+    "detail": "trends=True, storage=True"
+  },
+  {
+    "testId": "webkit-PER-01",
+    "browser": "webkit",
+    "viewport": "844x390",
+    "feature": "IndexedDB Persistence & Warm Reload",
+    "status": "PASS",
+    "detail": "warm reload 547.8ms, count=20"
+  },
+  {
+    "testId": "webkit-UX-01",
+    "browser": "webkit",
+    "viewport": "844x390",
+    "feature": "Responsive Layout (Zero Horizontal Overflow)",
+    "status": "PASS",
+    "detail": "overflow=False"
+  },
+  {
+    "testId": "webkit-ERR-01",
+    "browser": "webkit",
+    "viewport": "844x390",
+    "feature": "Zero Browser Console / Page Errors",
+    "status": "PASS",
+    "detail": "consoleErrors=[], pageErrors=[]"
+  }
+]

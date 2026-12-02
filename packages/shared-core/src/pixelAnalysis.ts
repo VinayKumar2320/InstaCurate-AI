@@ -341,8 +341,9 @@ function inferBaselineCategory(
 
   const aspect = asset.width > 0 && asset.height > 0 ? asset.width / asset.height : 1;
 
-  // Night photography
-  if ((isNightHour || quality.shadowClipping > 0.32) && quality.exposure < 0.68 && skyFraction < 0.08) {
+  const isDarkMean = quality.exposure < 0.42 || quality.shadowClipping > 0.32;
+  // Night photography (also detects genuinely dark frames regardless of clock hour)
+  if (((isNightHour && quality.exposure < 0.68) || isDarkMean) && skyFraction < 0.08) {
     tags.push('evening');
     return {
       category: 'night',
@@ -352,8 +353,35 @@ function inferBaselineCategory(
     };
   }
 
+  // Beach / coastal horizon before skin check so warm sand isn't mistaken for skin
+  if (skyFraction > 0.25 && warmFoodFraction > 0.15 && skinLikeFraction < 0.32) {
+    tags.push('coastal');
+    return {
+      category: 'landscape',
+      confidence: 0.68,
+      tags,
+      faces: { faceCount: 0, subjectProminence: 0.45 },
+    };
+  }
+
+  // Warm plated food check before skin heuristic
+  if (
+    warmFoodFraction > 0.12 &&
+    skyFraction < 0.05 &&
+    Math.abs(aspect - 1) < 0.25 &&
+    quality.colorfulness > 0.34
+  ) {
+    tags.push('dining');
+    return {
+      category: 'food',
+      confidence: 0.6,
+      tags,
+      faces: { faceCount: 0, subjectProminence: centerEdgeEnergy },
+    };
+  }
+
   // Group vs Solo portrait heuristic (refined by neural/Vision face detector when available)
-  if (skinLikeFraction > 0.22 && aspect > 1.05) {
+  if (skinLikeFraction > 0.2 && aspect > 1.05) {
     tags.push('people', 'social');
     return {
       category: 'group_photo',
@@ -383,16 +411,6 @@ function inferBaselineCategory(
     };
   }
 
-  if (warmFoodFraction > 0.28 && skinLikeFraction < 0.08 && skyFraction < 0.03) {
-    tags.push('dining');
-    return {
-      category: 'food',
-      confidence: 0.56,
-      tags,
-      faces: { faceCount: 0, subjectProminence: centerEdgeEnergy },
-    };
-  }
-
   if (skyFraction > 0.16 && greenFraction > 0.12) {
     tags.push('scenic');
     return {
@@ -413,7 +431,7 @@ function inferBaselineCategory(
     };
   }
 
-  if (skyFraction > 0.14 && quality.contrast > 0.5) {
+  if (skyFraction > 0.14 && quality.contrast > 0.42) {
     tags.push('urban');
     return {
       category: 'architecture',

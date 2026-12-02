@@ -113,7 +113,13 @@ Full measurements in [docs/benchmarks/results.md](docs/benchmarks/results.md):
 
 ---
 
-## Development & Testing
+## Development, QA & Audit Reports
+
+Full production QA reports covering live cross-browser E2E (`83/83 PASS`), accessibility (`0` WCAG 2.1 AA violations), dependency & CSP security (`0` advisories), AI evaluation, and hardware validation checklists:
+- [docs/qa/QA_REPORT.md](docs/qa/QA_REPORT.md) · [TEST_MATRIX.md](docs/qa/TEST_MATRIX.md) · [KNOWN_ISSUES.md](docs/qa/KNOWN_ISSUES.md)
+- [docs/qa/AI_QUALITY_EVALUATION.md](docs/qa/AI_QUALITY_EVALUATION.md) · [SECURITY_AUDIT.md](docs/qa/SECURITY_AUDIT.md) · [PERFORMANCE_REPORT.md](docs/qa/PERFORMANCE_REPORT.md)
+- Physical hardware checklists (`NOT RUN` locally): [PHYSICAL_IPHONE_CHECKLIST.md](docs/qa/PHYSICAL_IPHONE_CHECKLIST.md) · [PHYSICAL_ANDROID_CHECKLIST.md](docs/qa/PHYSICAL_ANDROID_CHECKLIST.md)
+
 ```bash
 pnpm install
 pnpm typecheck

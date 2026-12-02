@@ -15,6 +15,7 @@ export interface AnalyzeWorkerRequest {
   assets: Array<{ asset: PhotoAssetReference; blob: Blob }>;
   alreadyAnalyzedIds: string[];
   enableNeuralModel: boolean;
+  allowNetworkFetch?: boolean;
   modelUrl?: string;
   expectedSha256?: string;
 }
@@ -59,11 +60,28 @@ function mapImageNetClassToCategory(classIdx: number): { category: PhotoCategory
 let cachedOrtSession: { run: (feeds: Record<string, unknown>) => Promise<Record<string, { data: Float32Array }>>; inputNames: readonly string[]; outputNames: readonly string[] } | null = null;
 let cachedOrtModule: typeof import('onnxruntime-web/wasm') | null = null;
 
-async function ensureNeuralSession(modelUrl: string, expectedSha256?: string) {
+async function ensureNeuralSession(modelUrl: string, expectedSha256?: string, allowNetworkFetch = true) {
   if (cachedOrtSession && cachedOrtModule) return { ort: cachedOrtModule, session: cachedOrtSession };
 
-  const resp = await fetch(modelUrl);
-  if (!resp.ok) throw new Error(`Model fetch failed (${resp.status})`);
+  let resp: Response | undefined;
+  if (typeof caches !== 'undefined') {
+    resp = await caches.match(modelUrl);
+  }
+  if (!resp) {
+    if (!allowNetworkFetch) {
+      throw new Error('Neural model not cached offline and network fetch disabled');
+    }
+    resp = await fetch(modelUrl);
+    if (!resp.ok) throw new Error(`Model fetch failed (${resp.status})`);
+    if (typeof caches !== 'undefined') {
+      try {
+        const cache = await caches.open('instacurate-runtime-v1');
+        await cache.put(modelUrl, resp.clone());
+      } catch {
+        // Cache write best-effort only
+      }
+    }
+  }
   const buf = await resp.arrayBuffer();
 
   if (expectedSha256) {
@@ -110,7 +128,11 @@ self.onmessage = async (event: MessageEvent<AnalyzeWorkerRequest>) => {
   let neuralReady: Awaited<ReturnType<typeof ensureNeuralSession>> | null = null;
   if (payload.enableNeuralModel && payload.modelUrl) {
     try {
-      neuralReady = await ensureNeuralSession(payload.modelUrl, payload.expectedSha256);
+      neuralReady = await ensureNeuralSession(
+        payload.modelUrl,
+        payload.expectedSha256,
+        payload.allowNetworkFetch ?? true
+      );
     } catch {
       neuralReady = null;
     }
@@ -123,7 +145,12 @@ self.onmessage = async (event: MessageEvent<AnalyzeWorkerRequest>) => {
     const t0 = performance.now();
 
     try {
-      const bitmap = await createImageBitmap(item.blob);
+      let bitmap: ImageBitmap;
+      try {
+        bitmap = await createImageBitmap(item.blob, { imageOrientation: 'from-image' });
+      } catch {
+        bitmap = await createImageBitmap(item.blob);
+      }
       asset.width = bitmap.width;
       asset.height = bitmap.height;
 

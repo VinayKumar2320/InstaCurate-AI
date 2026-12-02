@@ -37,15 +37,30 @@ final class VisionCurationEngine {
 
         let pixelMetrics = computePixelMetricsAndDHash(image: image)
         var detectedFaces = 0
+        var eyesOpenConfidence = 0.0
         var inferredCategory: PhotoCategory = .candidMoment
 
         if let cgImage = image.cgImage {
             let faceReq = VNDetectFaceRectanglesRequest()
+            let landmarksReq = VNDetectFaceLandmarksRequest()
             let classifyReq = VNClassifyImageRequest()
             let handler = VNImageRequestHandler(cgImage: cgImage, options: [:])
-            try? handler.perform([faceReq, classifyReq])
+            try? handler.perform([faceReq, landmarksReq, classifyReq])
 
-            detectedFaces = faceReq.results?.count ?? 0
+            detectedFaces = landmarksReq.results?.count ?? faceReq.results?.count ?? 0
+            if let landmarkFaces = landmarksReq.results, !landmarkFaces.isEmpty {
+                var openEyeHits = 0
+                for face in landmarkFaces {
+                    if let left = face.landmarks?.leftEye, let right = face.landmarks?.rightEye,
+                       left.pointCount >= 4, right.pointCount >= 4 {
+                        openEyeHits += 1
+                    }
+                }
+                eyesOpenConfidence = Double(openEyeHits) / Double(landmarkFaces.count)
+            } else {
+                eyesOpenConfidence = detectedFaces > 0 ? 0.65 : 0.0
+            }
+
             if detectedFaces == 1 {
                 inferredCategory = .soloPortrait
             } else if detectedFaces > 1 {
@@ -82,7 +97,7 @@ final class VisionCurationEngine {
             warmth: pixelMetrics.warmth,
             cropFit: cropFit,
             faceCount: detectedFaces,
-            eyesOpenConfidence: detectedFaces > 0 ? 0.85 : 0.0,
+            eyesOpenConfidence: eyesOpenConfidence,
             aestheticScore: aestheticScore
         )
     }
@@ -184,7 +199,7 @@ final class VisionCurationEngine {
               let cg = ciContext.createCGImage(out, from: out.extent) else {
             return image
         }
-        return UIImage(cgImage: cg)
+        return UIImage(cgImage: cg, scale: image.scale, orientation: image.imageOrientation)
     }
 
     func detectDuplicates(assets: [PhotoAssetRef], analyses: [String: PhotoAnalysis]) -> [DuplicateCluster] {

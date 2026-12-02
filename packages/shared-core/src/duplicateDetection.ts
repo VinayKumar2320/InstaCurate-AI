@@ -146,11 +146,25 @@ export function detectDuplicateClusters(
     for (const candId of candidates) {
       if (find(candId) === find(a.id)) continue;
       const candRes = analyses.get(candId);
-      if (!candRes) continue;
+      const candAsset = assetMap.get(candId);
+      if (!candRes || !candAsset) continue;
+
       const dist = hammingDistanceHex64(res.dHashHex, candRes.dHashHex);
-      if (dist === 0 && assetMap.get(a.id)?.fileSizeBytes === assetMap.get(candId)?.fileSizeBytes) {
+      const aDist = hammingDistanceHex64(res.aHashHex, candRes.aHashHex);
+      const timeDeltaMs = Math.abs(a.createdAt - candAsset.createdAt);
+      const sameOrientation =
+        a.width === 0 || candAsset.width === 0 || (a.width >= a.height) === (candAsset.width >= candAsset.height);
+
+      const sameColorMood =
+        Math.abs(res.quality.warmth - candRes.quality.warmth) <= 0.15 &&
+        Math.abs(res.quality.exposure - candRes.quality.exposure) <= 0.22 &&
+        Math.abs(res.quality.colorfulness - candRes.quality.colorfulness) <= 0.16;
+
+      if (dist === 0 && aDist === 0 && a.fileSizeBytes === candAsset.fileSizeBytes) {
         union(candId, a.id, 'exact_hash', 0);
-      } else if (dist <= opts.maxHammingDistance) {
+      } else if (timeDeltaMs <= 120_000 && sameOrientation && sameColorMood && dist <= opts.maxHammingDistance) {
+        union(candId, a.id, 'perceptual_hash', dist);
+      } else if (sameOrientation && sameColorMood && dist <= 3 && aDist <= 4) {
         union(candId, a.id, 'perceptual_hash', dist);
       } else if (embeddings) {
         const embA = embeddings.get(a.id);

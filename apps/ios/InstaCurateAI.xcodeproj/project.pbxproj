@@ -13,7 +13,18 @@
 		AA000004 /* PhotoLibraryManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000004 /* PhotoLibraryManager.swift */; };
 		AA000005 /* VisionCurationEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000005 /* VisionCurationEngine.swift */; };
 		AA000006 /* BackgroundCurationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000006 /* BackgroundCurationManager.swift */; };
+		AA000010 /* InstaCurateAITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000010 /* InstaCurateAITests.swift */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		CP000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = HH000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = EE000001;
+			remoteInfo = InstaCurateAI;
+		};
+/* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		BB000000 /* InstaCurateAI.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = InstaCurateAI.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -24,10 +35,19 @@
 		BB000005 /* VisionCurationEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisionCurationEngine.swift; sourceTree = "<group>"; };
 		BB000006 /* BackgroundCurationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackgroundCurationManager.swift; sourceTree = "<group>"; };
 		BB000007 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		BB000009 /* InstaCurateAITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = InstaCurateAITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		BB000010 /* InstaCurateAITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InstaCurateAITests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		CC000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CC000002 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -41,6 +61,7 @@
 			isa = PBXGroup;
 			children = (
 				DD000001 /* InstaCurateAI */,
+				DD000003 /* InstaCurateAITests */,
 				DD000002 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -63,8 +84,17 @@
 			isa = PBXGroup;
 			children = (
 				BB000000 /* InstaCurateAI.app */,
+				BB000009 /* InstaCurateAITests.xctest */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		DD000003 /* InstaCurateAITests */ = {
+			isa = PBXGroup;
+			children = (
+				BB000010 /* InstaCurateAITests.swift */,
+			);
+			path = InstaCurateAITests;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -85,6 +115,23 @@
 			productName = InstaCurateAI;
 			productReference = BB000000 /* InstaCurateAI.app */;
 			productType = "com.apple.product-type.application";
+		};
+		EE000002 /* InstaCurateAITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FF000003 /* Build configuration list for PBXNativeTarget "InstaCurateAITests" */;
+			buildPhases = (
+				GG000002 /* Sources */,
+				CC000002 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				TD000001 /* PBXTargetDependency */,
+			);
+			name = InstaCurateAITests;
+			productName = InstaCurateAITests;
+			productReference = BB000009 /* InstaCurateAITests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
 		};
 /* End PBXNativeTarget section */
 
@@ -110,6 +157,7 @@
 			projectRoot = "";
 			targets = (
 				EE000001 /* InstaCurateAI */,
+				EE000002 /* InstaCurateAITests */,
 			);
 		};
 /* End PBXProject section */
@@ -128,7 +176,23 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		GG000002 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA000010 /* InstaCurateAITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		TD000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = EE000001 /* InstaCurateAI */;
+			targetProxy = CP000001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		JJ000001 /* Debug */ = {
@@ -139,6 +203,7 @@
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				SDKROOT = iphoneos;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
@@ -199,6 +264,44 @@
 			};
 			name = Release;
 		};
+		JJ000005 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.instacurate.app.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/InstaCurateAI.app/InstaCurateAI";
+			};
+			name = Debug;
+		};
+		JJ000006 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.instacurate.app.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/InstaCurateAI.app/InstaCurateAI";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -216,6 +319,15 @@
 			buildConfigurations = (
 				JJ000003 /* Debug */,
 				JJ000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		FF000003 /* Build configuration list for PBXNativeTarget "InstaCurateAITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				JJ000005 /* Debug */,
+				JJ000006 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

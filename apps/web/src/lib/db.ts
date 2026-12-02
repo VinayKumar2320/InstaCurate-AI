@@ -52,6 +52,16 @@ export interface PersistedThumbnail {
   createdAt: number;
 }
 
+interface StoredThumbnailRecord {
+  assetId: string;
+  bytes?: ArrayBuffer;
+  mimeType?: string;
+  blob?: Blob;
+  sizeBytes: number;
+  lastAccessedAt: number;
+  createdAt: number;
+}
+
 function openDb(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
     const req = indexedDB.open(DB_NAME, DB_VERSION);
@@ -158,9 +168,38 @@ export const localDb = {
   getAssets: () => getAllFromStore<PhotoAssetReference>('assets'),
   saveAssets: (items: PhotoAssetReference[]) => putManyInStore('assets', items),
 
-  getThumbnails: () => getAllFromStore<PersistedThumbnail>('thumbnails'),
+  getThumbnails: async (): Promise<PersistedThumbnail[]> => {
+    const records = await getAllFromStore<StoredThumbnailRecord>('thumbnails');
+    return records
+      .map((rec) => {
+        const blob =
+          rec.blob instanceof Blob
+            ? rec.blob
+            : rec.bytes
+              ? new Blob([rec.bytes], { type: rec.mimeType || 'image/webp' })
+              : null;
+        if (!blob) return null;
+        return {
+          assetId: rec.assetId,
+          blob,
+          sizeBytes: rec.sizeBytes,
+          lastAccessedAt: rec.lastAccessedAt,
+          createdAt: rec.createdAt,
+        };
+      })
+      .filter((item): item is PersistedThumbnail => item !== null);
+  },
   saveThumbnail: async (thumb: PersistedThumbnail, pinnedIds: ReadonlySet<string>, budgetBytes: number) => {
-    const existing = await getAllFromStore<PersistedThumbnail>('thumbnails');
+    const bytes = await thumb.blob.arrayBuffer();
+    const record: StoredThumbnailRecord = {
+      assetId: thumb.assetId,
+      bytes,
+      mimeType: thumb.blob.type || 'image/webp',
+      sizeBytes: thumb.sizeBytes,
+      lastAccessedAt: thumb.lastAccessedAt,
+      createdAt: thumb.createdAt,
+    };
+    const existing = await getAllFromStore<StoredThumbnailRecord>('thumbnails');
     const cacheEntries: CacheEntry[] = existing.map((t) => ({
       key: t.assetId,
       schemaVersion: 1,
@@ -176,7 +215,7 @@ export const localDb = {
       const tx = db.transaction('thumbnails', 'readwrite');
       const store = tx.objectStore('thumbnails');
       for (const k of evictKeys) store.delete(k);
-      store.put(thumb);
+      store.put(record);
       tx.oncomplete = () => resolve();
       tx.onerror = () => reject(tx.error);
     });

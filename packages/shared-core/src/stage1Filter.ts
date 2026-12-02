@@ -6,7 +6,7 @@ export interface Stage1FilterOutcome {
   reason?: 'screenshot' | 'too_small' | 'document_like' | 'unsupported_media' | 'burst_duplicate';
 }
 
-const SCREENSHOT_NAME_REGEX = /^(screenshot|screen[_ -]?shot|img_e?\d+.*png|captura|bildschirmfoto|capture d'écran)/i;
+const SCREENSHOT_NAME_REGEX = /^(screenshot|screen[_ -]?shot|captura|bildschirmfoto|capture d['’]écran|rpreplay)/i;
 const DOCUMENT_NAME_REGEX = /^(scan|doc|receipt|invoice|ticket|boarding|pdf_page|camscanner)/i;
 
 const SUPPORTED_MIME_PREFIXES = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp', 'image/heic', 'image/heif', 'image/avif'];
