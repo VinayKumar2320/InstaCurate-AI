@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "catalogUpdatedAt": "2026-12-01",
+  "catalogUpdatedAt": "2026-12-07",
   "sourceNote": "Static curated trend & evergreen aesthetic catalog. No engagement metrics fabricated; no authenticated scraping.",
   "trends": [
     {
@@ -11,16 +11,35 @@
       "sourceUrl": "https://creators.instagram.com/",
       "isVerifiedRecent": false,
       "observationDate": "2026-01-15",
-      "lastVerificationDate": "2026-12-01",
+      "lastVerificationDate": "2026-12-07",
       "confidence": 0.9,
       "freshnessScore": 0.88,
-      "compatibleAesthetics": ["cinematic_travel", "travel_lifestyle", "trend_inspired"],
-      "suggestedCarouselStructure": ["cover", "establishing", "solo_highlight", "social_moment", "detail", "closing"],
+      "compatibleAesthetics": [
+        "cinematic_travel",
+        "travel_lifestyle",
+        "trend_inspired"
+      ],
+      "suggestedCarouselStructure": [
+        "cover",
+        "establishing",
+        "solo_highlight",
+        "social_moment",
+        "detail",
+        "closing"
+      ],
       "editingCharacteristics": "Warm highlights, mild shadow lift, subtle 12% film grain, 4:5 portrait framing.",
       "captionCharacteristics": "One grounded sentence with restrained punctuation.",
       "musicReferences": [
-        { "title": "Sunset Lover", "artist": "Petit Biscuit", "mood": "Warm instrumental travel" },
-        { "title": "Experience", "artist": "Ludovico Einaudi", "mood": "Cinematic strings build" }
+        {
+          "title": "Sunset Lover",
+          "artist": "Petit Biscuit",
+          "mood": "Warm instrumental travel"
+        },
+        {
+          "title": "Experience",
+          "artist": "Ludovico Einaudi",
+          "mood": "Cinematic strings build"
+        }
       ]
     },
     {
@@ -31,16 +50,34 @@
       "sourceUrl": "https://about.instagram.com/blog",
       "isVerifiedRecent": false,
       "observationDate": "2026-02-10",
-      "lastVerificationDate": "2026-12-01",
+      "lastVerificationDate": "2026-12-07",
       "confidence": 0.92,
       "freshnessScore": 0.91,
-      "compatibleAesthetics": ["casual_photo_dump", "candid_social", "vintage_film"],
-      "suggestedCarouselStructure": ["cover", "social_moment", "detail", "wildcard", "closing"],
+      "compatibleAesthetics": [
+        "casual_photo_dump",
+        "candid_social",
+        "vintage_film"
+      ],
+      "suggestedCarouselStructure": [
+        "cover",
+        "social_moment",
+        "detail",
+        "wildcard",
+        "closing"
+      ],
       "editingCharacteristics": "Natural color balance or mild vintage grain without heavy contrast.",
       "captionCharacteristics": "Dry humor, short lowercase phrase, or date stamp.",
       "musicReferences": [
-        { "title": "Electric Feel", "artist": "MGMT", "mood": "Upbeat nostalgic indie" },
-        { "title": "Sunday Best", "artist": "Surfaces", "mood": "Sunny casual groove" }
+        {
+          "title": "Electric Feel",
+          "artist": "MGMT",
+          "mood": "Upbeat nostalgic indie"
+        },
+        {
+          "title": "Sunday Best",
+          "artist": "Surfaces",
+          "mood": "Sunny casual groove"
+        }
       ]
     },
     {
@@ -51,16 +88,35 @@
       "sourceUrl": "https://creators.instagram.com/",
       "isVerifiedRecent": false,
       "observationDate": "2026-03-01",
-      "lastVerificationDate": "2026-12-01",
+      "lastVerificationDate": "2026-12-07",
       "confidence": 0.87,
       "freshnessScore": 0.86,
-      "compatibleAesthetics": ["editorial", "minimal", "street_photography", "moody"],
-      "suggestedCarouselStructure": ["cover", "establishing", "detail", "solo_highlight", "closing"],
+      "compatibleAesthetics": [
+        "editorial",
+        "minimal",
+        "street_photography",
+        "moody"
+      ],
+      "suggestedCarouselStructure": [
+        "cover",
+        "establishing",
+        "detail",
+        "solo_highlight",
+        "closing"
+      ],
       "editingCharacteristics": "Crisp micro-contrast, restrained greens/yellows, clean 4:5 or 1:1 crop.",
       "captionCharacteristics": "Two to four words, minimal or no hashtags.",
       "musicReferences": [
-        { "title": "Midnight City (Instrumental)", "artist": "M83", "mood": "Crisp nocturnal synth" },
-        { "title": "Nuvole Bianche", "artist": "Ludovico Einaudi", "mood": "Minimal piano" }
+        {
+          "title": "Midnight City (Instrumental)",
+          "artist": "M83",
+          "mood": "Crisp nocturnal synth"
+        },
+        {
+          "title": "Nuvole Bianche",
+          "artist": "Ludovico Einaudi",
+          "mood": "Minimal piano"
+        }
       ]
     },
     {
@@ -71,15 +127,30 @@
       "sourceUrl": "https://creators.instagram.com/",
       "isVerifiedRecent": true,
       "observationDate": "2026-10-15",
-      "lastVerificationDate": "2026-11-28",
+      "lastVerificationDate": "2026-12-07",
       "confidence": 0.91,
       "freshnessScore": 0.94,
-      "compatibleAesthetics": ["cinematic_travel", "editorial", "bright_colorful", "trend_inspired"],
-      "suggestedCarouselStructure": ["cover", "establishing", "solo_highlight", "detail", "closing"],
+      "compatibleAesthetics": [
+        "cinematic_travel",
+        "editorial",
+        "bright_colorful",
+        "trend_inspired"
+      ],
+      "suggestedCarouselStructure": [
+        "cover",
+        "establishing",
+        "solo_highlight",
+        "detail",
+        "closing"
+      ],
       "editingCharacteristics": "Uniform 4:5 portrait crop across slides, clean horizon alignment.",
       "captionCharacteristics": "Short observational line with optional 2-3 niche tags.",
       "musicReferences": [
-        { "title": "Time (You and I)", "artist": "Khruangbin", "mood": "Warm groove" }
+        {
+          "title": "Time (You and I)",
+          "artist": "Khruangbin",
+          "mood": "Warm groove"
+        }
       ]
     }
   ],
@@ -90,7 +161,11 @@
       "artist": "Petit Biscuit",
       "mood": "Warm downtempo",
       "bpmRange": "90-100 BPM",
-      "compatibleAesthetics": ["cinematic_travel", "travel_lifestyle", "bright_colorful"],
+      "compatibleAesthetics": [
+        "cinematic_travel",
+        "travel_lifestyle",
+        "bright_colorful"
+      ],
       "sourceNote": "Metadata suggestion only — verify availability inside Instagram Audio."
     },
     {
@@ -99,7 +174,11 @@
       "artist": "Surfaces",
       "mood": "Sunny casual",
       "bpmRange": "110-120 BPM",
-      "compatibleAesthetics": ["casual_photo_dump", "candid_social", "bright_colorful"],
+      "compatibleAesthetics": [
+        "casual_photo_dump",
+        "candid_social",
+        "bright_colorful"
+      ],
       "sourceNote": "Metadata suggestion only — verify availability inside Instagram Audio."
     },
     {
@@ -108,7 +187,11 @@
       "artist": "Khruangbin",
       "mood": "Warm groove",
       "bpmRange": "105-115 BPM",
-      "compatibleAesthetics": ["vintage_film", "casual_photo_dump", "travel_lifestyle"],
+      "compatibleAesthetics": [
+        "vintage_film",
+        "casual_photo_dump",
+        "travel_lifestyle"
+      ],
       "sourceNote": "Metadata suggestion only — verify availability inside Instagram Audio."
     },
     {
@@ -117,7 +200,11 @@
       "artist": "Ryuichi Sakamoto",
       "mood": "Reflective editorial",
       "bpmRange": "70-85 BPM",
-      "compatibleAesthetics": ["editorial", "minimal", "moody"],
+      "compatibleAesthetics": [
+        "editorial",
+        "minimal",
+        "moody"
+      ],
       "sourceNote": "Metadata suggestion only — verify availability inside Instagram Audio."
     },
     {
@@ -126,7 +213,11 @@
       "artist": "KAYTRANADA ft. Kali Uchis",
       "mood": "Crisp street bounce",
       "bpmRange": "105-115 BPM",
-      "compatibleAesthetics": ["street_photography", "candid_social", "trend_inspired"],
+      "compatibleAesthetics": [
+        "street_photography",
+        "candid_social",
+        "trend_inspired"
+      ],
       "sourceNote": "Metadata suggestion only — verify availability inside Instagram Audio."
     }
   ]
