@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "catalogUpdatedAt": "2026-12-07",
+  "catalogUpdatedAt": "2026-12-15",
   "sourceNote": "Static curated trend & evergreen aesthetic catalog. No engagement metrics fabricated; no authenticated scraping.",
   "trends": [
     {
@@ -11,7 +11,7 @@
       "sourceUrl": "https://creators.instagram.com/",
       "isVerifiedRecent": false,
       "observationDate": "2026-01-15",
-      "lastVerificationDate": "2026-12-07",
+      "lastVerificationDate": "2026-12-15",
       "confidence": 0.9,
       "freshnessScore": 0.88,
       "compatibleAesthetics": [
@@ -50,7 +50,7 @@
       "sourceUrl": "https://about.instagram.com/blog",
       "isVerifiedRecent": false,
       "observationDate": "2026-02-10",
-      "lastVerificationDate": "2026-12-07",
+      "lastVerificationDate": "2026-12-15",
       "confidence": 0.92,
       "freshnessScore": 0.91,
       "compatibleAesthetics": [
@@ -88,7 +88,7 @@
       "sourceUrl": "https://creators.instagram.com/",
       "isVerifiedRecent": false,
       "observationDate": "2026-03-01",
-      "lastVerificationDate": "2026-12-07",
+      "lastVerificationDate": "2026-12-15",
       "confidence": 0.87,
       "freshnessScore": 0.86,
       "compatibleAesthetics": [
@@ -127,7 +127,7 @@
       "sourceUrl": "https://creators.instagram.com/",
       "isVerifiedRecent": true,
       "observationDate": "2026-10-15",
-      "lastVerificationDate": "2026-12-07",
+      "lastVerificationDate": "2026-12-15",
       "confidence": 0.91,
       "freshnessScore": 0.94,
       "compatibleAesthetics": [
